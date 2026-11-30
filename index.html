@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>교무회의 안건 | 세종사이버대학교 경영학과</title>
+<meta name="description" content="교무회의 안건 목록 — 세종사이버대학교 경영학과">
+<style>
+:root{--blue:#d7edf6;--lime:#b9d038;--orange:#ff4932;--ink:#101010;--cream:#faf9f3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,243,.96);border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;padding:16px 3vw;font-size:13px;letter-spacing:.08em}
+header strong{font-size:16px}
+nav{display:flex;gap:22px}
+a{color:inherit;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:540px}
+.hero-left{background:var(--blue);padding:5vw 3vw 3vw;display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow{font-size:13px;letter-spacing:.2em;font-weight:700}
+.hero h1{font-size:clamp(52px,8.2vw,140px);letter-spacing:-.085em;line-height:.99;margin:36px 0 0;font-weight:800}
+.hero-right{background:var(--orange);display:flex;flex-direction:column;justify-content:space-between;padding:4vw 3vw;position:relative;overflow:hidden}
+.hero-right:before{content:'안';position:absolute;right:1vw;bottom:6vw;font-size:clamp(180px,30vw,520px);line-height:1;color:rgba(255,255,255,.16);font-weight:800}
+.hero-right .big{font-size:clamp(38px,5.2vw,95px);line-height:1.1;position:relative;font-weight:800;color:#fff;letter-spacing:-.06em}
+.hero-right .meta{position:relative;font-size:clamp(15px,1.6vw,24px);line-height:1.7}
+.line{height:10px;background:var(--orange)}
+.intro{background:var(--lime);padding:60px 3vw 70px;display:grid;grid-template-columns:1fr 2fr;gap:40px}
+.intro h2{font-size:clamp(32px,4.4vw,70px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.06em}
+.intro p{font-size:clamp(19px,2.3vw,36px);line-height:1.45;margin:0;max-width:900px;letter-spacing:-.04em}
+.section{padding:90px 3vw}
+.section-label{font-size:13px;letter-spacing:.18em;margin-bottom:34px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.section h2{font-size:clamp(44px,6.4vw,105px);line-height:1;margin:0 0 50px;letter-spacing:-.075em;font-weight:800}
+.agenda{border-top:1px solid #111}
+.agenda article{display:grid;grid-template-columns:90px 1fr 130px;gap:20px;padding:32px 0;border-bottom:1px solid #777;align-items:start}
+.agenda .num{font-size:34px;font-weight:800}
+.agenda h3{font-size:clamp(22px,2.9vw,42px);font-weight:700;letter-spacing:-.055em;margin:0 0 12px}
+.agenda .who{font-size:14px;letter-spacing:.06em;color:#333;margin:0 0 12px}
+.agenda p.body{font-size:17px;line-height:1.7;margin:0;color:#444;white-space:pre-wrap}
+.agenda .date{font-size:13px;letter-spacing:.06em;color:#666;margin-top:12px}
+.tag{border:1px solid #111;border-radius:100px;padding:8px 10px;text-align:center;font-size:12px;letter-spacing:.02em}
+.tag.done{background:var(--lime)}
+.tag.review{background:var(--blue)}
+.tag.hold{background:var(--orange);color:#fff;border-color:var(--orange)}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.split .left{background:var(--orange);padding:55px 3vw;display:flex;flex-direction:column;justify-content:space-between}
+.split .left .section-label{color:#101010}
+.split .left h2{font-size:clamp(44px,6vw,100px);font-weight:800;letter-spacing:-.07em;line-height:1.02;margin:0;color:#101010}
+.split .left .arrow{font-size:13px;letter-spacing:.12em}
+.split .right{background:var(--blue);padding:55px 3vw}
+.split .right h3{font-size:clamp(24px,3.2vw,48px);font-weight:800;margin:0 0 26px;letter-spacing:-.05em}
+.split .right ul{list-style:none;margin:0;padding:0}
+.split .right li{border-top:1px solid #111;padding:16px 0;font-size:16px;line-height:1.6;display:flex;gap:14px}
+.split .right li b{font-size:13px;letter-spacing:.06em;min-width:26px}
+.archive{background:#111;color:#f8f8f1;padding:90px 3vw}
+.archive h2{font-weight:800;font-size:clamp(56px,10vw,160px);margin:0 0 50px;letter-spacing:-.05em}
+.archive .item{border-top:1px solid #777;padding:22px 0;font-size:20px;display:flex;justify-content:space-between;gap:15px}
+.archive .item:last-child{border-bottom:1px solid #777}
+.empty{padding:38px 0;font-size:19px;line-height:1.7;color:#333;border-bottom:1px solid #777}
+.empty small{display:block;font-size:14px;color:#666;margin-top:10px}
+.state{display:inline-block;font-size:12px;letter-spacing:.08em;border:1px solid #111;border-radius:100px;padding:7px 12px;background:#fff}
+.state.live{background:var(--lime)}
+footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:space-between;gap:14px;font-size:13px;letter-spacing:.08em;flex-wrap:wrap}
+@media(max-width:760px){
+ header{gap:14px;flex-wrap:wrap;padding:14px 5vw}
+ nav{gap:14px;font-size:11px}
+ .hero{grid-template-columns:1fr}
+ .hero-left{min-height:330px;padding:32px 6vw}
+ .hero-right{min-height:290px;padding:32px 6vw}
+ .intro{grid-template-columns:1fr;padding:46px 6vw}
+ .section{padding:60px 6vw}
+ .agenda article{grid-template-columns:44px 1fr;gap:10px}
+ .agenda .num{font-size:24px}
+ .tag{grid-column:2;justify-self:start;margin-top:6px}
+ .split{grid-template-columns:1fr}
+ .split .left,.split .right{padding:46px 6vw}
+ .archive{padding:60px 6vw}
+ .archive .item{font-size:17px;flex-direction:column;gap:6px}
+}
+@media print{header{position:static}.hero{min-height:auto}}
+</style>
+</head>
+<body>
+<header>
+  <strong>SCU / 교무회의</strong>
+  <nav>
+    <a href="#agenda">안건</a>
+    <a href="#decisions">결정사항</a>
+    <a href="#archive">기록</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">SEJONG CYBER UNIVERSITY / FACULTY MEETING</div>
+      <h1>교무회의<br>안건<span style="color:var(--orange)">.</span></h1>
+      <div class="eyebrow">경영학과 · 2026</div>
+    </div>
+    <div class="hero-right">
+      <div class="eyebrow">AGENDA LIST</div>
+      <div class="big">회의 안건<br>한눈에.</div>
+      <div class="meta" id="hero-meta">안건을 불러오는 중입니다…</div>
+    </div>
+  </div>
+  <div class="line"></div>
+
+  <section class="intro" id="about">
+    <h2>AGENDA.</h2>
+    <p>회의에서 다룰 안건을 한곳에 모읍니다.<br>안건은 구글 시트에 한 줄씩 쌓이고,<br>이 페이지가 그 목록을 그대로 보여 줍니다.</p>
+  </section>
+
+  <section class="section" id="agenda">
+    <div class="section-label">
+      <span>01 / THIS MEETING'S AGENDA</span>
+      <span class="state" id="state">불러오는 중</span>
+    </div>
+    <h2>안건 목록<span style="color:var(--orange)">.</span></h2>
+    <div class="agenda" id="list">
+      <div class="empty">안건을 불러오는 중입니다…</div>
+    </div>
+  </section>
+
+  <section class="split" id="decisions">
+    <div class="left">
+      <div>
+        <div class="section-label">02 / DECISIONS</div>
+        <h2>결정<br>사항.</h2>
+      </div>
+      <div class="arrow">FROM DISCUSSION TO ACTION →</div>
+    </div>
+    <div class="right">
+      <h3>회의에서 정한 것</h3>
+      <ul id="decisions-list"><li><b>—</b><span>결정 사항이 기록되면 여기에 표시됩니다.</span></li></ul>
+    </div>
+  </section>
+
+  <section class="archive" id="archive">
+    <h2>ARCHIVE.</h2>
+    <div id="archive-list">
+      <div class="item"><span>회의별 안건 수</span><span>—</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>SEJONG CYBER UNIVERSITY / 경영학과 교무회의</span>
+  <span id="foot-note">구글 시트에서 불러옵니다</span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  // 시트: 교무회의 안건 (김지은 교수, jkim@sjcu.ac.kr)
+  var SHEET_ID = "19qV1GFzwl8OwUDCONnt8Twh90P9W23n0lVT53JmJk5E";
+  var SHEET_NAME = "시트1";
+
+  var rows = null;          // 표시할 안건
+  var source = "";          // "live" | "snapshot" | ""
+  var snapshotAt = "";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function cell(c) {
+    if (!c) return "";
+    if (c.f != null && c.f !== "") return String(c.f);
+    if (c.v == null) return "";
+    if (typeof c.v === "string" && /^Date\(/.test(c.v)) {
+      var n = c.v.replace(/^Date\(|\)$/g, "").split(",").map(Number);
+      return n[0] + ". " + (n[1] + 1) + ". " + (n[2] || 1) + ".";
+    }
+    return String(c.v);
+  }
+
+  function tagClass(status) {
+    var s = String(status || "");
+    if (/완료|결정|종결|승인/.test(s)) return "done";
+    if (/보류|반려|미정|연기/.test(s)) return "hold";
+    return "review";
+  }
+
+  function toItems(raw) {
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw[i].c || raw[i] || [];
+      var item = {
+        date: cell(c[0]), title: cell(c[1]), who: cell(c[2]),
+        body: cell(c[3]), decision: cell(c[4]), status: cell(c[5])
+      };
+      if (item.date || item.title || item.body || item.decision || item.status) out.push(item);
+    }
+    return out;
+  }
+
+  function applyLive(data) {
+    if (!data || data.status === "error" || !data.table) return fallback();
+    rows = toItems(data.table.rows || []);
+    source = "live";
+    paint();
+  }
+
+  function fallback() {
+    var snap = window.__AGENDA_SNAPSHOT;
+    if (snap && snap.rows) {
+      rows = toItems(snap.rows);
+      source = "snapshot";
+      snapshotAt = snap.updatedAt || "";
+      paint();
+    } else {
+      paint();
+    }
+  }
+
+  function stamp(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    var p = function (n) { return ("0" + n).slice(-2); };
+    return d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+
+  function paint() {
+    var list = document.getElementById("list");
+    var state = document.getElementById("state");
+    var meta = document.getElementById("hero-meta");
+    var decList = document.getElementById("decisions-list");
+    var arch = document.getElementById("archive-list");
+    var foot = document.getElementById("foot-note");
+
+    if (!rows) {
+      state.className = "state";
+      state.textContent = "시트 연결 대기";
+      meta.textContent = "안건 목록을 아직 불러오지 못했습니다.";
+      list.innerHTML = '<div class="empty">아직 시트에서 안건을 받아 오지 못했습니다.' +
+        '<small>안건 시트가 공개로 열려 있으면 자동으로 나타납니다. 이 상태가 계속되면 시트 공유 설정을 확인해 주세요.</small></div>';
+      return;
+    }
+
+    state.className = "state live";
+    if (source === "live") {
+      state.textContent = "안건 " + rows.length + "건";
+      foot.textContent = "실시간 · 구글 시트에서 방금 불러옴";
+    } else {
+      state.textContent = "안건 " + rows.length + "건";
+      foot.textContent = "마지막 갱신 " + (stamp(snapshotAt) || "—") + " · 구글 시트";
+    }
+
+    meta.innerHTML = rows.length
+      ? "총 <b>" + rows.length + "</b>건" + (rows[0].date ? " · " + esc(rows[0].date) : "")
+      : "등록된 안건이 없습니다";
+
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty">아직 등록된 안건이 없습니다. 시트에 첫 안건을 한 줄 추가하면 이 자리에 나타납니다.' +
+        (source === "snapshot" ? '<small>화면 기준 ' + esc(stamp(snapshotAt)) + '. 시트가 공개로 열리면 실시간으로 바뀝니다.</small>' : '') +
+        '</div>';
+    } else {
+      var html = "";
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        html += '<article>' +
+          '<div class="num">' + (i + 1 < 10 ? "0" : "") + (i + 1) + '</div>' +
+          '<div>' +
+            '<h3>' + esc(r.title || "제목 없음") + '</h3>' +
+            (r.who ? '<p class="who">제안 · ' + esc(r.who) + '</p>' : '') +
+            (r.body ? '<p class="body">' + esc(r.body) + '</p>' : '') +
+            (r.date ? '<div class="date">' + esc(r.date) + '</div>' : '') +
+          '</div>' +
+          '<div class="tag ' + tagClass(r.status) + '">' + esc(r.status || "상태 미정") + '</div>' +
+        '</article>';
+      }
+      list.innerHTML = html;
+    }
+
+    var decs = [];
+    for (var j = 0; j < rows.length; j++) if (rows[j].decision) decs.push(rows[j]);
+    if (decs.length) {
+      var d = "";
+      for (var k = 0; k < decs.length; k++) {
+        d += '<li><b>' + ("0" + (k + 1)).slice(-2) + '</b><span>' + esc(decs[k].decision) +
+          (decs[k].title ? '<br><span style="color:#555;font-size:13px">' + esc(decs[k].title) + '</span>' : '') +
+          '</span></li>';
+      }
+      decList.innerHTML = d;
+    } else {
+      decList.innerHTML = '<li><b>—</b><span>결정 사항이 기록되면 여기에 표시됩니다.</span></li>';
+    }
+
+    var order = [], counts = {};
+    for (var m = 0; m < rows.length; m++) {
+      var key = rows[m].date || "날짜 미정";
+      if (!counts[key]) { counts[key] = 0; order.push(key); }
+      counts[key]++;
+    }
+    if (order.length) {
+      var a = "";
+      for (var n = 0; n < order.length; n++) {
+        a += '<div class="item"><span>' + esc(order[n]) + '</span><span>' + counts[order[n]] + '건</span></div>';
+      }
+      arch.innerHTML = a;
+    }
+  }
+
+  // gviz는 responseHandler를 무시하고 항상 google.visualization.Query.setResponse({...})를 부릅니다.
+  window.google = window.google || {};
+  window.google.visualization = window.google.visualization || {};
+  window.google.visualization.Query = window.google.visualization.Query || {};
+  window.google.visualization.Query.setResponse = function (data) { applyLive(data); };
+
+  var s = document.createElement("script");
+  s.src = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+    "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(SHEET_NAME);
+  s.onerror = function () { if (!rows) fallback(); };
+  document.head.appendChild(s);
+
+  setTimeout(function () { if (!rows) fallback(); }, 7000);
+})();
+</script>
+</body>
+</html>
