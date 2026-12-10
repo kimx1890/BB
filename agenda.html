@@ -166,7 +166,8 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
   }
 
   function cell(c) {
-    if (!c) return "";
+    if (c == null || c === "") return "";
+    if (typeof c === "string" || typeof c === "number") return String(c);
     if (c.f != null && c.f !== "") return String(c.f);
     if (c.v == null) return "";
     if (typeof c.v === "string" && /^Date\(/.test(c.v)) {
