@@ -198,6 +198,9 @@
 .voc .remark{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:14px clamp(14px,2vw,22px)}
 .voc .remark p{margin:0;color:var(--muted)}
 .voc .remark a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.voc .remark .tool-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.voc .remark .tool-links .tool-link{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:15px;line-height:1.2;padding:10px 14px;text-decoration:none}
+.voc .remark .tool-links .tool-link:hover{background:var(--orange)}
 .voc .tool-link{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:9px 14px;text-decoration:none}
 .voc .tool-link:hover{background:var(--orange)}
 @media(max-width:720px){.voc .qa-cols{grid-template-columns:34px minmax(0,1fr)}
@@ -450,6 +453,14 @@
   function isDone(c){return /완료/.test(c.status||'')}
   function pill(c){return c.status?'<span class="pill '+(isDone(c)?'':'open')+'">'+esc(c.status)+'</span>':''}
 
+  function toolsHtml(c){
+    var list=(c.tools&&c.tools.length?c.tools:(c.tool?[c.tool]:[])).filter(function(t){return t&&t.url});
+    if(!list.length)return '';
+    return '<div class="tool-links">'+list.map(function(t){
+      return '<a class="tool-link" href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.label||t.url)+' →</a>';
+    }).join('')+'</div>';
+  }
+
   function caseHtml(c){
     var ids=(c.ids||[]).map(function(i){return '<span>'+esc(i)+'</span>'}).join('');
     var rows=(c.items||[]).map(function(it,i){
@@ -474,7 +485,7 @@
       +'<div class="qa-cols"><div class="colh" aria-hidden="true"></div><div class="colh">학생 문의</div><div class="colh">1차 상담</div>'+rows+'</div></section>'
       +'<section class="step"><h5 class="step-title">STEP 2<small>2차 상담 · 제안 (팀별)</small></h5><div class="teams-wrap"><div class="teams">'+teams+'</div></div></section>'
       +'<section class="step"><h5 class="step-title">비고</h5><div class="remark">'+pill(c)+'<p>'+(c.remark?linkify(hl(c.remark)):'추가 메모 없음')+'</p>'
-      +(c.tool?'<a class="tool-link" href="'+esc(c.tool.url)+'" target="_blank" rel="noopener">'+esc(c.tool.label)+' →</a>':'')
+      +toolsHtml(c)
       +'</div></section>'
       +'</article>';
   }

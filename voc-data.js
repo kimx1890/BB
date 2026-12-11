@@ -40,7 +40,10 @@ window.VOC_REPORTS = [
         ],
         status: "",
         remark: "제안: AI로 PDF나 PPT 파일의 ==내용을 음성으로 읽어 주고, 그림이나 표 등도 파악해서 설명==할 수 있는 도구를 제작하여 ==시각장애 학생들에게 공유==",
-        tool: { label: "소리로 읽기 프로그램 열어 보기", url: "https://kimx1890.github.io/BB/read/" }
+        tools: [
+          { label: "소리로 읽기 프로그램 열어 보기", url: "https://kimx1890.github.io/BB/read/" },
+          { label: "PDF 파일 변환기 열어 보기", url: "https://claude.ai/artifact/YFS2uSbRbjhKmpmCzqWJFC" }
+        ]
       },
       {
         no: 2,
