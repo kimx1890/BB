@@ -67,6 +67,7 @@ nav a.back:hover{background:#111;color:#fff;text-decoration:none}
 details.apx-details{border:1px solid #111;background:#fff}
 details.apx-details>summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:15px;font-weight:800;letter-spacing:.02em;background:var(--blue);display:flex;align-items:center;gap:12px}
 details.apx-details>summary::-webkit-details-marker{display:none}
+details.apx-details>summary::marker{content:""}
 details.apx-details>summary::before{content:"+";flex:0 0 auto;width:24px;height:24px;border:1px solid #111;border-radius:100px;background:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:800}
 details.apx-details[open]>summary{background:var(--lime);border-bottom:1px solid #111}
 details.apx-details[open]>summary::before{content:"\2212"}
@@ -104,7 +105,7 @@ details.apx-details>summary .apx-sum-note{margin-left:auto;font-size:12px;font-w
 .apx .disc-turn>div+div{background:#111}
 .apx .disc-turn span{font-size:11px;font-weight:800;letter-spacing:.1em}
 .apx .disc-turn h4{font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.35;margin:10px 0 8px;letter-spacing:-.02em}
-.apx .disc-turn p{font-size:15px;line-height:1.7;margin:0}
+.apx .disc-turn p{font-size:15px;line-height:1.7;margin:0;color:#fff}
 .apx .disc-road{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:20px;border-top:1px solid #111}
 .apx .disc-road>div{padding:16px 12px 18px;border-bottom:1px solid #111;border-right:1px solid #c6c6c6}
 .apx .disc-road>div:last-child{border-right:0;background:var(--blue)}
