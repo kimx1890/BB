@@ -75,11 +75,12 @@
     var su = new Date(d); su.setUTCDate(su.getUTCDate() + 6);   // 그 주 일요일
     var isCurrent = iso(mo) === iso(base);
     var isPast = mo < base;
+    var hasPage = !!hrefFor(mo);
     var href = isCurrent ? null : hrefFor(mo);
-    var label = long(mo) + ' — ' + long(su) + (href ? ' · 회의자료 있음' : '');
+    var label = long(mo) + ' — ' + long(su) + (hasPage ? ' · 회의자료 있음' : '');
 
     var el = document.createElement(href ? 'a' : 'div');
-    el.className = 'wk-y' + (isCurrent ? ' is-current' : '') + (isPast && !isCurrent ? ' is-past' : '') + (href ? ' has-material' : '');
+    el.className = 'wk-y' + (isCurrent ? ' is-current' : '') + (isPast && !isCurrent ? ' is-past' : '') + (hasPage ? ' has-material' : '');
     el.title = label;
     if (href) { el.href = href; el.setAttribute('aria-label', label); }
     if (isCurrent) el.setAttribute('aria-current', 'page');
@@ -88,7 +89,7 @@
     prevMonth = mo.getUTCMonth();
     el.innerHTML = '<span class="wk-m">' + monthMark + '</span>' +
       '<span class="wk-d">' + short(mo) + '</span>' +
-      (href ? '<span class="wk-dot" aria-hidden="true"></span>' : '');
+      (hasPage ? '<span class="wk-dot" aria-hidden="true"></span>' : '');
     grid.appendChild(el);
   }
 
