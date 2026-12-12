@@ -1,11 +1,17 @@
-/* 주간 캘린더(WEEKLY VIEW) + ARCHIVE 목록 — 모두 meetings.js 목록을 근거로 링크를 정합니다.
-   · 기본(3주 보기): 지난주·이번 주·다음 주 3칸, 요일 범위까지
-   · 1년 보기: 그 해 52주를 한 화면에, 칸마다 그 주 월요일 날짜 */
+/* 주간 캘린더(WEEKLY VIEW) + 학사일정 1년 보기 + ARCHIVE 목록
+   ─ 3주 보기·1년 보기 달력 칸은 2026-12-12 이전(커밋 b860525) 모습 그대로입니다.
+   · 기본(3주 보기): 지난주·이번 주·다음 주 3칸, 칸 아래에 그 주 학사일정
+   · 학사일정 1년 보기: 3주 보기 옆의 [2026] [2027] 버튼으로 그 해 12개월 학사일정
+   · 회의자료가 있는 주는 날짜 배지에 점이 붙고, 누르면 그 주 회의자료로 갑니다.
+   학사일정 원문은 academic-calendar.js(window.__ACADEMIC)에 있습니다. */
 (function () {
   var STORE_KEY = 'bb-week-view';
+  var STORE_YEAR = 'bb-year-view';
   var SMALL_OFFSETS = [-7, 0, 7];
   var WD = '일월화수목금토';
   var MEETINGS = (window.__MEETINGS || []).filter(function (mt) { return mt && mt.date && mt.page; });
+  var ACAD = window.__ACADEMIC || {};
+  var YEARS = Object.keys(ACAD).filter(function (y) { return ACAD[y] && ACAD[y].items && ACAD[y].items.length; }).sort();
 
   var section = document.getElementById('overview');
   var timeline = document.querySelector('.week-timeline');
@@ -26,6 +32,15 @@
 
   var pad = function (n) { return String(n).padStart(2, '0'); };
   function iso(d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function parseIso(s) {
+    var p = s.split('-');
+    return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+  }
+  function mondayOfIso(s) {
+    var d = parseIso(s);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d;
+  }
   function short(d) { return pad(d.getUTCMonth() + 1) + '.' + pad(d.getUTCDate()); }
   function long(d) {
     return (d.getUTCFullYear() !== year ? d.getUTCFullYear() + '년 ' : '') +
@@ -40,70 +55,163 @@
     return null;
   }
 
+  // ── 학사일정: 날짜(시작일)를 그 주 월요일로 묶습니다 ──
+  var ALL_ITEMS = [];
+  YEARS.forEach(function (y) {
+    ACAD[y].items.forEach(function (it) {
+      ALL_ITEMS.push({ y: y, start: it.start, date: it.date, title: it.title });
+    });
+  });
+  ALL_ITEMS.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+  var WEEK_ITEMS = {};
+  ALL_ITEMS.forEach(function (it) {
+    var k = iso(mondayOfIso(it.start));
+    (WEEK_ITEMS[k] || (WEEK_ITEMS[k] = [])).push(it);
+  });
+  // 연도별 월 → 주(월요일) 목록
+  function mondaysOfMonth(y, mo) {
+    var d = new Date(Date.UTC(y, mo, 1));
+    var dow = (d.getUTCDay() + 6) % 7;                 // 0=월 … 6=일
+    if (dow) d.setUTCDate(d.getUTCDate() + (7 - dow)); // 그 달 첫 월요일
+    var out = [];
+    while (d.getUTCMonth() === mo) { out.push(new Date(d)); d.setUTCDate(d.getUTCDate() + 7); }
+    return out;
+  }
+
   // ── 3주 보기: 페이지에 있는 3칸을 링크/현재/자료없음으로 ──
   var smallCells = smallList.querySelectorAll('.week-cell');
   SMALL_OFFSETS.forEach(function (offset, i) {
     var cell = smallCells[i];
     if (!cell) return;
     var d = mondayOf(offset);
-    // 달 묶음 색: 1·4·7·10월 A / 2·5·8·11월 B / 3·6·9·12월 C (그 주 월요일 기준)
-    cell.classList.add(['mg-a', 'mg-b', 'mg-c'][d.getUTCMonth() % 3]);
+    var weekEnd = new Date(d); weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
+    var items = WEEK_ITEMS[iso(d)] || [];
+    if (items.length) {
+      var ac = document.createElement('div');
+      ac.className = 'week-ac';
+      ac.innerHTML = '<span class="week-ac-h">학사일정</span>' + items.map(function (it) {
+        return '<span class="week-ac-it"><b>' + it.date + '</b> ' + it.title + '</span>';
+      }).join('');
+      cell.appendChild(ac);
+    }
     if (offset === 0) { cell.setAttribute('aria-current', 'page'); return; }   // 지금 보는 주 — 링크 아님
     var href = hrefFor(d);
     if (!href) { cell.classList.add('is-empty'); return; }                      // 자료 없음 — 링크 아님
     var a = document.createElement('a');
     a.className = cell.className + ' is-link';
     a.href = href;
-    a.innerHTML = cell.innerHTML;   // 라벨·날짜·범위를 지금 모양 그대로
+    a.innerHTML = cell.innerHTML;   // 라벨·날짜·범위·학사일정을 지금 모양 그대로
     cell.parentNode.replaceChild(a, cell);
   });
 
-  // ── 1년 보기: 그 해 월요일 52칸 ──
-  var first = new Date(Date.UTC(year, 0, 1));
-  first.setUTCDate(first.getUTCDate() + ((8 - first.getUTCDay()) % 7));        // 그 해 첫 월요일
-  var last = new Date(Date.UTC(year, 11, 31));
-  last.setUTCDate(last.getUTCDate() - ((last.getUTCDay() + 6) % 7));           // 그 해 마지막 월요일
+  // ── 3주 보기 옆 연도 버튼 + 학사일정 1년 보기 ──
+  var row = document.createElement('div');
+  row.className = 'cal-row';
+  var main = document.createElement('div');
+  main.className = 'cal-main';
+  smallList.parentNode.insertBefore(row, smallList);
+  main.appendChild(smallList);
+  row.appendChild(main);
 
-  var yearWrap = document.createElement('div');
-  yearWrap.className = 'week-year-wrap';
-  yearWrap.hidden = true;
-  var grid = document.createElement('div');
-  grid.className = 'week-year';
-  grid.setAttribute('aria-label', year + '년 52주 달력');
+  var panels = {};
+  function buildYearPanel(y) {
+    var wrap = document.createElement('div');
+    wrap.className = 'ac-year-wrap';
+    wrap.hidden = true;
+    var grid = document.createElement('div');
+    grid.className = 'ac-year';
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', ACAD[y].label + ' 학사일정');
 
-  var prevMonth = -1;
-  for (var d = first; d <= last; d.setUTCDate(d.getUTCDate() + 7)) {
-    var mo = new Date(d);
-    var su = new Date(d); su.setUTCDate(su.getUTCDate() + 6);   // 그 주 일요일
-    var isCurrent = iso(mo) === iso(base);
-    var isPast = mo < base;
-    var hasPage = !!hrefFor(mo);
-    var href = isCurrent ? null : hrefFor(mo);
-    var label = long(mo) + ' — ' + long(su) + (hasPage ? ' · 회의자료 있음' : '');
+    for (var mo = 0; mo < 12; mo++) {
+      var sec = document.createElement('section');
+      sec.className = 'ac-m';
+      var h = document.createElement('h3');
+      h.className = 'ac-h';
+      h.textContent = (mo + 1) + '월';
+      sec.appendChild(h);
 
-    var el = document.createElement(href ? 'a' : 'div');
-    // 달 묶음 색: 1·4·7·10월 A / 2·5·8·11월 B / 3·6·9·12월 C
-    var monthGroup = ['mg-a', 'mg-b', 'mg-c'][mo.getUTCMonth() % 3];
-    el.className = 'wk-y ' + monthGroup + (isCurrent ? ' is-current' : '') + (isPast && !isCurrent ? ' is-past' : '') + (hasPage ? ' has-material' : '');
-    el.title = label;
-    if (href) { el.href = href; el.setAttribute('aria-label', label); }
-    if (isCurrent) el.setAttribute('aria-current', 'page');
+      var ol = document.createElement('ol');
+      ol.className = 'ac-weeks';
+      mondaysOfMonth(+y, mo).forEach(function (mon) {
+        var items = WEEK_ITEMS[iso(mon)] || [];
+        var isCurrent = iso(mon) === iso(base);
+        var matUrl = hrefFor(mon);            // 그 주 회의자료 (현재 주는 링크 없이 점만)
+        var href = isCurrent ? null : matUrl;
+        var li = document.createElement('li');
+        li.className = 'ac-week' + (items.length ? '' : ' is-empty') +
+          (isCurrent ? ' is-current' : '') + (matUrl ? ' has-mat' : '');
+        if (isCurrent) li.setAttribute('aria-current', 'date');
 
-    var monthMark = mo.getUTCMonth() !== prevMonth ? (mo.getUTCMonth() + 1) + '월' : '';
-    prevMonth = mo.getUTCMonth();
-    el.innerHTML = '<span class="wk-m">' + monthMark + '</span>' +
-      '<span class="wk-d">' + short(mo) + '</span>' +
-      (hasPage ? '<span class="wk-dot" aria-hidden="true"></span>' : '');
-    grid.appendChild(el);
+        var badge;
+        if (href) {
+          badge = document.createElement('a');
+          badge.href = href;
+          badge.setAttribute('aria-label', long(mon) + ' 주 회의자료 보기');
+        } else {
+          badge = document.createElement('span');
+        }
+        badge.className = 'ac-badge';
+        badge.textContent = String(mon.getUTCDate());
+        li.appendChild(badge);
+
+        var box = document.createElement('div');
+        box.className = 'ac-its';
+        items.forEach(function (it) {
+          var p = document.createElement('p');
+          p.className = 'ac-it';
+          var dt = document.createElement('span');
+          dt.className = 'ac-d';
+          dt.textContent = it.date;
+          var nm = document.createElement('span');
+          nm.className = 'ac-n';
+          nm.textContent = it.title;
+          p.appendChild(dt);
+          p.appendChild(nm);
+          box.appendChild(p);
+        });
+        li.appendChild(box);
+        ol.appendChild(li);
+      });
+      sec.appendChild(ol);
+      grid.appendChild(sec);
+    }
+
+    var legend = document.createElement('p');
+    legend.className = 'ac-legend';
+    legend.innerHTML = '<span class="ac-legend-dot" aria-hidden="true"></span>' + y + '년 · 동그라미 숫자는 그 주 월요일 · ' +
+      '점이 있는 주는 회의자료가 있습니다 · 학사일정은 학교 홈페이지 기준';
+    wrap.appendChild(grid);
+    wrap.appendChild(legend);
+    return wrap;
   }
 
-  var legend = document.createElement('p');
-  legend.className = 'week-year-legend';
-  legend.innerHTML = '<span class="wk-dot" aria-hidden="true"></span>' + year + '년 · 점이 있는 주는 회의자료가 있습니다';
-
-  yearWrap.appendChild(grid);
-  yearWrap.appendChild(legend);
-  smallList.parentNode.insertBefore(yearWrap, smallList.nextSibling);
+  // 연도 버튼은 3주 보기 캘린더 오른쪽 옆, 한 줄로 나란히
+  var rail = document.createElement('div');
+  rail.className = 'cal-rail';
+  rail.setAttribute('role', 'group');
+  rail.setAttribute('aria-label', '학사일정 1년 보기 연도');
+  var yearButtons = {};
+  YEARS.forEach(function (y) {
+    var panel = buildYearPanel(y);
+    panels[y] = panel;
+    main.appendChild(panel);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-year-btn';
+    btn.textContent = y;
+    btn.title = ACAD[y].label + ' 학사일정 1년 보기';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      var sameYear = currentView === 'year' && currentYear === y;
+      if (sameYear) { setView('small', true); return; }   // 같은 연도를 다시 누르면 3주 보기로
+      setYear(y);
+      setView('year', true);
+    });
+    rail.appendChild(btn);
+    yearButtons[y] = btn;
+  });
+  row.appendChild(rail);
 
   // ── ARCHIVE 목록: meetings.js 기준 ──
   var archiveList = document.getElementById('archive-list');
@@ -131,7 +239,7 @@
   sw.setAttribute('role', 'group');
   sw.setAttribute('aria-label', '주간 달력 보기 방식');
   var buttons = {};
-  [['small', '3주 보기', '지난주·이번 주·다음 주'], ['year', '1년 보기', year + '년 52주 한 화면']].forEach(function (b) {
+  [['small', '3주 보기', '지난주·이번 주·다음 주'], ['year', '1년 보기', '학사일정 12개월']].forEach(function (b) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = b[1];
@@ -149,14 +257,40 @@
     timeline.insertBefore(sw, smallList);
   }
 
+  var currentView = 'small';
+  var currentYear = YEARS.indexOf(String(year)) !== -1 ? String(year) : (YEARS[YEARS.length - 1] || String(year));
+
+  function setYear(y) {
+    if (!panels[y]) return;
+    currentYear = y;
+    YEARS.forEach(function (k) { panels[k].hidden = !(currentView === 'year' && k === y); });
+    if (head) {
+      var yl = head.querySelector('.year');
+      if (yl) yl.textContent = (ACAD[y] && ACAD[y].label) ? ACAD[y].label : y;
+    }
+  }
+
   function setView(view, save) {
+    currentView = view;
     timeline.setAttribute('data-view', view);
     buttons.small.setAttribute('aria-pressed', String(view === 'small'));
     buttons.year.setAttribute('aria-pressed', String(view === 'year'));
-    yearWrap.hidden = view !== 'year';
-    if (save) { try { localStorage.setItem(STORE_KEY, view); } catch (e) {} }
+    YEARS.forEach(function (k) {
+      panels[k].hidden = !(view === 'year' && k === currentYear);
+      yearButtons[k].setAttribute('aria-pressed', String(view === 'year' && k === currentYear));
+    });
+    if (head) {
+      var yl = head.querySelector('.year');
+      if (yl) yl.textContent = view === 'year' ? ((ACAD[currentYear] || {}).label || currentYear) : String(year);
+    }
+    if (save) {
+      try { localStorage.setItem(STORE_KEY, view); localStorage.setItem(STORE_YEAR, currentYear); } catch (e) {}
+    }
   }
 
+  var savedYear = null;
+  try { savedYear = localStorage.getItem(STORE_YEAR); } catch (e) {}
+  if (savedYear && panels[savedYear]) currentYear = savedYear;
   var saved = null;
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) {}
   setView(saved === 'year' ? 'year' : 'small', false);

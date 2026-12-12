@@ -1,194 +1,106 @@
 /* 주간 캘린더의 링크·보기 전환 (week-nav.js가 붙입니다)
-   바깥 틀·머리·전환 버튼·범례는 원래 디자인 그대로,
-   날짜 칸은 색면 블록 + 같은 계열 1px 선으로만 구분합니다(그림자·그라데이션 없음). */
+   ─ 3주 보기·1년 보기 칸은 2026-12-12 이전(커밋 b860525) 모습 그대로.
+     색 칸·달 묶음 세 색·둥근 카드·시안식 라임 레이아웃은 쓰지 않습니다.
+   ─ 새로 더한 것: 3주 보기 오른쪽의 [2026] [2027] 버튼과 그 해 학사일정 12개월 표. */
 
-/* ── 달 묶음 세 색 (칸 배경·테두리·글자) ──
-   1·4·7·10월 A(하늘) / 2·5·8·11월 B(연한 라임) / 3·6·9·12월 C(연한 살구) */
-.mg-a{--cell-bg:#dceef8;--cell-bd:#c3e0ee;--cell-hover:#cde7f5;
-       --cell-ink:#1c5a78;--cell-ink-soft:#35708e;--cell-past:#3f738b;--cell-past-soft:#67929f}
-.mg-b{--cell-bg:#eef2c4;--cell-bd:#dbe4ae;--cell-hover:#e6ebaf;
-       --cell-ink:#5f6f12;--cell-ink-soft:#6c7c1f;--cell-past:#72802a;--cell-past-soft:#8b9752}
-.mg-c{--cell-bg:#ffe1d8;--cell-bd:#f7cabe;--cell-hover:#ffd5c8;
-       --cell-ink:#9c4030;--cell-ink-soft:#a8503e;--cell-past:#a55b4a;--cell-past-soft:#bd8175}
-
-/* ── 3주 보기: 지난주·이번 주·다음 주 ── */
-.week-list{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  border:0;
-  background:none;
-}
-.week-cell{
-  position:relative;
-  padding:20px 22px 22px;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  color:var(--cell-ink,#111);
-  background:var(--cell-bg,#fff);
-  border:1px solid var(--cell-bd,#e6e4da);
-  border-top:3px solid var(--cell-ink,#111);
-  border-radius:6px;
-  box-shadow:none;
-}
-.week-cell+.week-cell{border-left:1px solid var(--cell-bd,#e6e4da)}
-.week-cell.is-empty{cursor:default;color:var(--cell-past,#8d8d82)}
-.week-cell.is-empty .week-label{color:var(--cell-past-soft,#9a9a8e)}
-.week-cell.is-empty .week-date{text-decoration:none;color:var(--cell-past,#9a9a8e)}
-.week-cell.is-empty .week-range{color:var(--cell-past-soft,#a3a397)}
-.week-cell.is-empty .week-symbol{opacity:.35}
-.week-cell.is-current{
-  background:var(--ink,#111);
-  color:#fff;
-  border-color:var(--ink,#111);
-  border-top-color:var(--ink,#111);
-  box-shadow:none;
-}
-.week-cell .week-symbol{opacity:.7}
-
-a.week-cell{
-  color:inherit;
-  text-decoration:none;
-  cursor:pointer;
-  transition:background-color .16s ease,border-color .16s ease;
-}
-a.week-cell::after{
-  content:"";
-  position:absolute;
-  top:15px;
-  right:15px;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--orange,#ff4932);
-}
-a.week-cell .week-symbol{margin-right:15px;opacity:.4}
-a.week-cell:hover{
-  background:var(--cell-hover,#f4f2ea);
-  border-color:var(--cell-ink,#111);
-}
+/* ── 3주 보기: 링크·자료없음 상태 (예전 그대로) ── */
+a.week-cell{color:inherit;text-decoration:none;cursor:pointer;transition:background-color .15s ease}
+a.week-cell:hover{background:rgba(16,16,16,.07)}
 a.week-cell:hover .week-date{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
-a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:3px}
+a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px}
+.week-cell.is-empty{opacity:.62;cursor:default}
+.week-cell.is-empty .week-date{text-decoration:none}
 
-/* ── 3주 보기 / 1년 보기 전환 (원래 디자인) ── */
+/* 3주 보기 칸 아래 그 주 학사일정 — 테두리 대신 가는 선 하나, 작은 글씨 */
+.week-cell .week-ac{margin-top:auto;border-top:1px solid rgba(16,16,16,.3);padding-top:9px;display:flex;flex-direction:column;gap:4px}
+.week-cell .week-ac-h{font:800 9.5px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.16em;opacity:.62}
+.week-cell .week-ac-it{font:700 11.5px/1.45 Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;letter-spacing:-.01em;word-break:keep-all}
+.week-cell .week-ac-it b{font-weight:800;margin-right:4px;opacity:.72;font-variant-numeric:tabular-nums}
+.week-cell.is-current .week-ac{border-top-color:rgba(255,255,255,.42)}
+.week-cell.is-current .week-ac-h{opacity:.7}
+.week-cell.is-current .week-ac-it b{opacity:.78}
+
+/* ── 3주 보기 캘린더 + 오른쪽 연도 버튼 ── */
+.cal-row{display:flex;align-items:flex-start;gap:12px}
+.cal-main{flex:1 1 auto;min-width:0}
+.cal-rail{display:flex;gap:6px;flex:none;padding-top:2px}
+.cal-year-btn{
+  appearance:none;border:1px solid var(--ink,#111);border-radius:0;background:transparent;color:inherit;
+  font:800 13px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.06em;
+  padding:10px 13px;cursor:pointer;font-variant-numeric:tabular-nums;
+  transition:background-color .15s ease,color .15s ease}
+.cal-year-btn:hover{background:rgba(16,16,16,.07)}
+.cal-year-btn[aria-pressed="true"]{background:var(--ink,#111);color:var(--cream,#faf9f3)}
+.cal-year-btn:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px}
+
+/* ── 3주 보기 / 1년 보기 전환 (예전 그대로) ── */
 .week-timeline-head .year{margin-left:auto}
 .week-view-switch{display:flex;border:1px solid var(--ink,#111);flex:none}
 .week-view-switch button{appearance:none;border:0;border-radius:0;background:transparent;color:inherit;font:800 11px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.04em;padding:8px 10px;cursor:pointer}
 .week-view-switch button+button{border-left:1px solid var(--ink,#111)}
 .week-view-switch button[aria-pressed="true"]{background:var(--ink,#111);color:var(--cream,#faf9f3)}
-.week-view-switch button:hover{background:var(--blue,#d7edf6);color:var(--ink,#111)}
+.week-view-switch button:hover{background:rgba(16,16,16,.07);color:var(--ink,#111)}
 .week-view-switch button[aria-pressed="true"]:hover{background:var(--ink,#111);color:var(--cream,#faf9f3)}
 .week-view-switch button:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px}
 
-/* ── 1년 보기: 52주 작은 칸 ── */
+/* ── 학사일정 1년 보기: 12개월 표 (3주 보기와 같은 흑백·괘선 톤) ── */
 .week-timeline[data-view="year"] .week-list{display:none}
-.week-year{
-  display:grid;
-  grid-template-columns:repeat(13,minmax(0,1fr));
-  gap:5px;
-  background:none;
-  border:0;
-}
-.wk-y{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:2px;
-  padding:8px 8px 7px;
-  min-width:0;
-  min-height:48px;
-  text-align:left;
-  text-decoration:none;
-  position:relative;
-  color:var(--cell-ink,#111);
-  background:var(--cell-bg,#fff);
-  border:1px solid var(--cell-bd,#e6e4da);
-  border-radius:3px;
-  box-shadow:none;
-  transition:background-color .16s ease,border-color .16s ease;
-}
-/* 달 묶음 색은 칸 배경으로 (위쪽 띠 없음) */
-.wk-y .wk-m{
-  display:block;
-  min-height:11px;
-  font:800 9px/1.1 Arial,'Malgun Gothic',sans-serif;
-  letter-spacing:.12em;
-  color:var(--cell-ink-soft,#5a5a52);
-}
-.wk-y .wk-d{
-  display:block;
-  font:800 15px/1 Arial,'Malgun Gothic',sans-serif;
-  letter-spacing:-.03em;
-  font-variant-numeric:tabular-nums;
-  color:var(--cell-ink,#111);
-}
-.wk-y.is-past{color:var(--cell-past,#a6a6a0)}
-.wk-y.is-past .wk-d{color:var(--cell-past,#a6a6a0)}
-.wk-y.is-past .wk-m{color:var(--cell-past-soft,#a6a6a0)}
-.wk-y.is-current{
-  background:var(--ink,#111);
-  color:#fff;
-  border-color:var(--ink,#111);
-  box-shadow:none;
-  z-index:1;
-}
-.wk-y.is-current .wk-d{color:#fff}
-.wk-y.is-current .wk-m{color:rgba(255,255,255,.82)}
-.wk-y.has-material .wk-d{text-decoration:underline;text-underline-offset:2px}
-a.wk-y{cursor:pointer}
-a.wk-y:hover{
-  background:var(--cell-hover,#f4f2ea);
-  border-color:var(--cell-ink,#111);
-}
-a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;z-index:2}
-.wk-y .wk-dot{
-  position:absolute;
-  top:6px;
-  right:6px;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--orange,#ff4932);
-  box-shadow:0 0 0 2px var(--cell-bg,#fff);
-}
-.wk-y.is-current .wk-dot{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
-
-/* ── 범례 (원래 디자인) ── */
-.week-year-legend{display:flex;align-items:center;gap:7px;margin:11px 0 0;font:700 11px/1.4 Arial,'Malgun Gothic',sans-serif;color:#444}
-.week-timeline .week-year-legend{font:700 12px/1.4 Arial,'Malgun Gothic',sans-serif;color:#2b2b2b;margin:11px 0 0}
-.week-year-legend .wk-dot{width:6px;height:6px;border-radius:50%;background:var(--orange,#ff4932);flex:none}
+.ac-year-wrap[hidden]{display:none}
+.ac-year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink,#111);border-right:0;border-bottom:0}
+.ac-m{border-right:1px solid var(--ink,#111);border-bottom:1px solid var(--ink,#111);padding:13px 12px 16px;min-width:0}
+.ac-h{
+  font:800 19px/1 Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;letter-spacing:-.04em;
+  margin:0 0 11px;padding:0 0 8px;border-bottom:2px solid var(--ink,#111);font-variant-numeric:tabular-nums}
+.ac-weeks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ac-week{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start}
+.ac-badge{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;border:1px solid var(--ink,#111);
+  font:800 11.5px/1 Arial,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;
+  text-decoration:none;color:inherit}
+.ac-week.is-empty .ac-badge{opacity:.5}
+.ac-week.is-current .ac-badge{background:var(--ink,#111);color:var(--cream,#faf9f3);opacity:1}
+a.ac-badge{cursor:pointer;transition:background-color .15s ease}
+a.ac-badge:hover{background:rgba(16,16,16,.1)}
+.ac-week.is-current a.ac-badge:hover{background:var(--ink,#111)}
+a.ac-badge:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px}
+.ac-week.has-mat .ac-badge::after{
+  content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;
+  background:var(--orange,#ff4932);box-shadow:0 0 0 2px var(--lime,#b9d038)}
+.ac-its{display:flex;flex-direction:column;gap:6px;padding-top:1px;min-width:0}
+.ac-it{margin:0;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ac-d{font:800 9.5px/1.2 Arial,'Malgun Gothic',sans-serif;letter-spacing:.01em;opacity:.66;font-variant-numeric:tabular-nums}
+.ac-n{font:700 12px/1.38 Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;letter-spacing:-.02em;word-break:keep-all}
+.ac-legend{display:flex;align-items:center;gap:7px;margin:11px 0 0;font:700 11px/1.4 Arial,'Malgun Gothic',sans-serif;color:#2b2b2b}
+.ac-legend-dot{width:6px;height:6px;border-radius:50%;background:var(--orange,#ff4932);flex:none}
+.week-timeline .ac-legend{font:700 12px/1.4 Arial,'Malgun Gothic',sans-serif}
 
 /* ── 좁은 데스크톱 ── */
 @media(max-width:1180px){
- .week-year{gap:4px}
- .wk-y{padding:6px 6px 5px;border-radius:3px;min-height:42px}
- .wk-y .wk-d{font-size:12px}
- .wk-y .wk-m{font-size:8px;letter-spacing:.1em}
- .week-cell{padding:17px 17px 19px;border-radius:5px}
+ .ac-year{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ac-h{font-size:17px}
+ .ac-n{font-size:11.5px}
+ .cal-year-btn{font-size:12px;padding:9px 11px}
 }
 
-/* ── 모바일: 7×8 ── */
+/* ── 모바일 ── */
 @media(max-width:700px){
  .week-timeline-head{gap:10px;flex-wrap:wrap}
  .week-view-switch button{font-size:10px;padding:7px 8px}
- .week-list{gap:8px}
- .week-cell{padding:12px 11px 13px;border-radius:5px;gap:9px}
- .week-cell .week-label{font-size:10px;letter-spacing:0}
- .week-cell .week-symbol{font-size:14px}
- .week-cell .week-date{font-size:clamp(19px,5.6vw,27px);letter-spacing:-.07em}
- .week-cell .week-range{font-size:10px;line-height:1.25}
- a.week-cell::after{top:11px;right:11px;width:5px;height:5px}
- a.week-cell .week-symbol{margin-right:12px}
- .week-year{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
- .wk-y{padding:5px 5px 4px;border-radius:2px;min-height:37px}
- .wk-y .wk-m{font-size:7px;min-height:9px;letter-spacing:.06em}
- .wk-y .wk-d{font-size:11px}
- .wk-y .wk-dot{top:4px;right:4px;width:4px;height:4px}
- .week-timeline .week-year-legend{font-size:11px}
+ .week-cell .week-ac-it{font-size:10.5px}
+ .week-cell .week-ac-h{font-size:8.5px;letter-spacing:.1em}
+ .cal-row{flex-direction:column;gap:10px}
+ .cal-rail{order:-1;align-self:flex-end;padding-top:0}
+ .cal-year-btn{font-size:11px;padding:8px 11px}
+ .ac-year{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ac-m{padding:11px 10px 13px}
+ .ac-h{font-size:16px;margin-bottom:9px;padding-bottom:6px}
+ .ac-week{grid-template-columns:24px minmax(0,1fr);gap:7px}
+ .ac-badge{width:24px;height:24px;font-size:11px}
+ .ac-n{font-size:11px;line-height:1.4}
+ .ac-legend,.week-timeline .ac-legend{font-size:10.5px;line-height:1.5;align-items:flex-start}
+ .ac-legend-dot{margin-top:5px}
 }
 @media(prefers-reduced-motion:reduce){
- a.week-cell,a.wk-y{transition:none}
+ a.week-cell,a.ac-badge,.cal-year-btn{transition:none}
 }
