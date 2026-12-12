@@ -21,7 +21,8 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 .week-cell.is-current .week-ac-it b{opacity:.78}
 
 /* ── 3주 보기 캘린더 + 오른쪽 연도 버튼 ── */
-.cal-row{display:flex;align-items:flex-start;gap:12px}
+.week-timeline{min-width:0}
+.cal-row{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .cal-main{flex:1 1 0%;min-width:0}
 .cal-rail{display:flex;gap:6px;flex:none;padding-top:2px}
 .cal-year-btn{
@@ -46,7 +47,7 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 /* ── 학사일정 1년 보기: 12개월 표 (3주 보기와 같은 흑백·괘선 톤) ── */
 .week-timeline[data-view="year"] .week-list{display:none}
 .ac-year-wrap[hidden]{display:none}
-.ac-year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink,#111);border-right:0;border-bottom:0}
+.ac-year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink,#111);border-right:0;border-bottom:0;min-width:0}
 .ac-m{border-right:1px solid var(--ink,#111);border-bottom:1px solid var(--ink,#111);padding:13px 12px 16px;min-width:0}
 .ac-h{
   font:800 19px/1 Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;letter-spacing:-.04em;
