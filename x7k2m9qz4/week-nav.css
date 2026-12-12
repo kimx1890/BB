@@ -92,6 +92,10 @@ a.ac-badge:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:
 
 /* ── 모바일 ── */
 @media(max-width:700px){
+ /* 390px에서 머리글이 세로로 길어져 캘린더 머리를 가리던 문제만 손봄 */
+ header a.nav-out{white-space:nowrap}
+ header nav{flex-wrap:wrap;row-gap:8px;justify-content:flex-end}
+ header{row-gap:6px}
  .week-timeline-head{gap:10px;flex-wrap:wrap}
  .week-view-switch button{font-size:10px;padding:7px 8px}
  .week-cell .week-ac-it{font-size:10.5px}
