@@ -17,10 +17,11 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 .week-view-switch button:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px}
 
 /* 1년 보기: 52주 작은 칸 */
+.week-timeline[data-view="year"] .week-list{display:none}
 .week-year{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:1px;background:var(--ink,#111);border:1px solid var(--ink,#111)}
-.wk-y{background:var(--cream,#faf9f3);display:block;padding:5px 4px 6px;min-width:0;text-align:center;color:inherit;text-decoration:none;position:relative}
-.wk-y .wk-m{display:block;min-height:8px;font:800 8px/1 Arial,sans-serif;letter-spacing:.02em;opacity:.72}
-.wk-y .wk-d{display:block;margin-top:2px;font:800 11px/1.15 Arial,'Malgun Gothic',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wk-y{background:var(--cream,#faf9f3);display:block;padding:6px 4px 7px;min-width:0;text-align:center;color:inherit;text-decoration:none;position:relative}
+.wk-y .wk-m{display:block;min-height:11px;font:800 9px/1.25 Arial,sans-serif;letter-spacing:.02em;opacity:.7}
+.wk-y .wk-d{display:block;margin-top:1px;font:800 13px/1.15 Arial,'Malgun Gothic',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .wk-y.is-past{color:#9b9b93}
 .wk-y.is-current{background:var(--ink,#111);color:#fff}
 a.wk-y{cursor:pointer;transition:background-color .12s ease}
@@ -29,13 +30,16 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px
 .wk-y .wk-dot{position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--orange,#ff4932)}
 .wk-y.has-material .wk-d{text-decoration:underline;text-underline-offset:2px}
 .week-year-legend{display:flex;align-items:center;gap:7px;margin:11px 0 0;font:700 11px/1.4 Arial,'Malgun Gothic',sans-serif;color:#444}
+.week-timeline .week-year-legend{font:700 12px/1.4 Arial,'Malgun Gothic',sans-serif;color:#2b2b2b;margin:11px 0 0}
 .week-year-legend .wk-dot{width:6px;height:6px;border-radius:50%;background:var(--orange,#ff4932);flex:none}
 
 @media(max-width:700px){
  .week-timeline-head{gap:10px;flex-wrap:wrap}
  .week-view-switch button{font-size:10px;padding:7px 8px}
  .week-year{grid-template-columns:repeat(7,minmax(0,1fr))}
- .wk-y{padding:4px 2px 5px}
- .wk-y .wk-d{font-size:10px}
+ .wk-y{padding:5px 2px 6px}
+ .wk-y .wk-m{font-size:8px;min-height:9px}
+ .wk-y .wk-d{font-size:11px}
+ .week-timeline .week-year-legend{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){a.week-cell,a.wk-y{transition:none}}
