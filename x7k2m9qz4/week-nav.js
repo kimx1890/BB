@@ -80,7 +80,9 @@
     var label = long(mo) + ' — ' + long(su) + (hasPage ? ' · 회의자료 있음' : '');
 
     var el = document.createElement(href ? 'a' : 'div');
-    el.className = 'wk-y' + (isCurrent ? ' is-current' : '') + (isPast && !isCurrent ? ' is-past' : '') + (hasPage ? ' has-material' : '');
+    // 달 묶음 색: 1·4·7·10월 A / 2·5·8·11월 B / 3·6·9·12월 C
+    var monthGroup = ['mg-a', 'mg-b', 'mg-c'][mo.getUTCMonth() % 3];
+    el.className = 'wk-y ' + monthGroup + (isCurrent ? ' is-current' : '') + (isPast && !isCurrent ? ' is-past' : '') + (hasPage ? ' has-material' : '');
     el.title = label;
     if (href) { el.href = href; el.setAttribute('aria-label', label); }
     if (isCurrent) el.setAttribute('aria-current', 'page');
