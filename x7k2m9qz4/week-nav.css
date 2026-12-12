@@ -43,7 +43,7 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 /* ── 3주 보기 / 1년 보기 전환 (예전 그대로) ── */
 .week-timeline-head .year{margin-left:auto}
 /* MEETING CALENDAR / WEEKLY VIEW 라벨만 오렌지 (2026-12-12 교수님 지시) */
-.week-timeline-head .eyebrow{color:#a82808;font-weight:800;font-size:14px}
+.week-timeline-head .eyebrow{color:#faf9f3;background:var(--ink,#111);font-weight:800;font-size:13px;letter-spacing:.16em;padding:7px 11px;display:inline-block}
 .week-view-switch{display:flex;border:1px solid var(--ink,#111);flex:none}
 .week-view-switch button{appearance:none;border:0;border-radius:0;background:transparent;color:inherit;font:800 11px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.04em;padding:8px 10px;cursor:pointer}
 .week-view-switch button+button{border-left:1px solid var(--ink,#111)}
