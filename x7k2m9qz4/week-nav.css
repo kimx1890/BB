@@ -107,7 +107,7 @@ a.ac-badge:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:
  .cal-row{flex-direction:column;gap:10px}
  .cal-rail{order:-1;align-self:flex-end;padding-top:0}
  /* 1년 보기에서도 폰에서는 연도 버튼을 왼쪽 끝이 아니라 토글 바로 밑(오른쪽)에 붙입니다. */
- .week-timeline[data-view="year"] .cal-rail{align-self:flex-end;order:0;padding:0 0 12px;margin-top:-4px}
+ .week-timeline[data-view="year"] .cal-rail{align-self:flex-end;padding:6px 0 12px}
  .cal-year-btn{font-size:11px;padding:8px 11px}
  .ac-year{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ac-m{padding:11px 10px 13px}
