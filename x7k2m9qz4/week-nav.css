@@ -35,12 +35,15 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 .cal-year-btn[aria-pressed="true"]:hover{background:var(--ink,#111)}
 .cal-year-btn:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:-3px}
 
-/* 1년 보기에서는 연도 버튼을 표 위 오른쪽에 두고 표가 폭을 다 쓰게 합니다 */
+/* 1년 보기에서는 연도 버튼을 토글과 떨어진 제 줄(표 위 왼쪽)에 두고 표가 폭을 다 쓰게 합니다.
+   2026-12-12: 오른쪽 토글 바로 밑에 붙어 검정 칸끼리 겹쳐 보이던 것을 제 줄로 내렸습니다. */
 .week-timeline[data-view="year"] .cal-row{flex-direction:column;align-items:stretch}
-.week-timeline[data-view="year"] .cal-rail{align-self:flex-end;order:-1;padding:0 0 9px}
+.week-timeline[data-view="year"] .cal-rail{align-self:flex-start;order:-1;padding:0 0 14px;margin-top:2px}
 
 /* ── 3주 보기 / 1년 보기 전환 (예전 그대로) ── */
 .week-timeline-head .year{margin-left:auto}
+/* MEETING CALENDAR / WEEKLY VIEW 라벨만 오렌지 (2026-12-12 교수님 지시) */
+.week-timeline-head .eyebrow{color:#ff5a1f}
 .week-view-switch{display:flex;border:1px solid var(--ink,#111);flex:none}
 .week-view-switch button{appearance:none;border:0;border-radius:0;background:transparent;color:inherit;font:800 11px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.04em;padding:8px 10px;cursor:pointer}
 .week-view-switch button+button{border-left:1px solid var(--ink,#111)}
@@ -64,7 +67,8 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
   width:26px;height:26px;border-radius:50%;border:1px solid var(--ink,#111);
   font:800 11.5px/1 Arial,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;
   text-decoration:none;color:inherit}
-.ac-week.is-empty .ac-badge{opacity:.5}
+/* 항목 없는 주: 원본 시안처럼 테두리 없이 숫자만 또렷하게 (흐린 원이 남지 않게) */
+.ac-week.is-empty .ac-badge{border-color:transparent;opacity:1;color:inherit}
 .ac-week.is-current .ac-badge{background:var(--ink,#111);color:var(--cream,#faf9f3);opacity:1}
 a.ac-badge{cursor:pointer;transition:background-color .15s ease}
 a.ac-badge:hover{background:rgba(16,16,16,.1)}
@@ -112,6 +116,11 @@ a.ac-badge:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:
  .ac-legend,.week-timeline .ac-legend{font-size:10.5px;line-height:1.5;align-items:flex-start}
  .ac-legend-dot{margin-top:5px}
 }
+/* ── 상단 고정 머리글에 제목이 가리지 않게 앵커 여백 확보 ──
+   머리글 높이는 week-nav.js가 --hdr-h에 넣습니다(모바일에서 머리글이 여러 줄로 늘어나도 그만큼 비켜 섭니다). */
+main section[id],main div[id="voc"],.voc .case,.week-timeline,.cal-year-btn,.week-view-switch button{
+ scroll-margin-top:calc(var(--hdr-h,56px) + 16px)}
+
 @media(prefers-reduced-motion:reduce){
  a.week-cell,a.ac-badge,.cal-year-btn{transition:none}
 }

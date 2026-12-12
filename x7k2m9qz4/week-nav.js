@@ -13,6 +13,21 @@
   var ACAD = window.__ACADEMIC || {};
   var YEARS = Object.keys(ACAD).filter(function (y) { return ACAD[y] && ACAD[y].items && ACAD[y].items.length; }).sort();
 
+  // ── 상단 고정 머리글 높이를 재어 앵커 여백(--hdr-h)에 넘깁니다 ──
+  //    머리글이 모바일에서 여러 줄로 늘어나도 #overview·#voc 같은 이동 지점이 가리지 않게.
+  var hdr = document.querySelector('header');
+  function syncHeaderHeight() {
+    if (!hdr) return;
+    document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight);
+  window.addEventListener('orientationchange', syncHeaderHeight);
+  if (window.ResizeObserver) { try { new ResizeObserver(syncHeaderHeight).observe(hdr); } catch (e) {} }
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    try { document.fonts.ready.then(syncHeaderHeight); } catch (e) {}
+  }
+
   var section = document.getElementById('overview');
   var timeline = document.querySelector('.week-timeline');
   var smallList = timeline && timeline.querySelector('.week-list');
