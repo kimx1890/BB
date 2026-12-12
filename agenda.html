@@ -36,6 +36,8 @@ nav a.back:hover{background:#111;color:#fff;text-decoration:none}
 .agenda{border-top:1px solid #111}
 .agenda article{display:grid;grid-template-columns:90px 1fr 130px;gap:20px;padding:32px 0;border-bottom:1px solid #777;align-items:start}
 .agenda .num{font-size:34px;font-weight:800}
+.agenda .num.voc{font-size:30px;line-height:1.05}
+.agenda .num .voc-tag{display:block;font-size:11px;letter-spacing:.14em;color:var(--orange);font-weight:800;margin-bottom:3px}
 .agenda h3{font-size:clamp(22px,2.9vw,42px);font-weight:700;letter-spacing:-.055em;margin:0 0 12px}
 .agenda .who{font-size:14px;letter-spacing:.06em;color:#333;margin:0 0 12px}
 .agenda p.body{font-size:17px;line-height:1.7;margin:0;color:#444;white-space:pre-wrap}
@@ -134,6 +136,8 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
  .section{padding:60px 6vw}
  .agenda article{grid-template-columns:44px 1fr;gap:10px}
  .agenda .num{font-size:24px}
+ .agenda .num.voc{font-size:22px}
+ .agenda .num .voc-tag{font-size:9px;letter-spacing:.08em}
  .tag{grid-column:2;justify-self:start;margin-top:6px}
  .split{grid-template-columns:1fr}
  .split .left,.split .right{padding:46px 6vw}
@@ -250,7 +254,7 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
     return String(c.v);
   }
 
-  // 안건 04·05는 목록 아래 접이식 상세로 원문 전문을 붙인다 (agenda-appendix.js).
+  // 안건 전문은 제목으로 찾아 목록 아래 접이식 상세로 붙인다 (agenda-appendix.js).
   function appendixFor(r) {
     var list = window.__AGENDA_APPENDIX || [];
     var title = String(r.title || "").replace(/\s+/g, " ");
@@ -271,6 +275,45 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
     return "review";
   }
 
+  // 안건 번호 규칙
+  //  - 회의(날짜)별로 비VOC 안건을 먼저 01·02…로 매기고,
+  //  - 그 회의의 VOC 안건은 맨 뒤에 'VOC 01·02…'로 따로 표기한다.
+  //  - 어느 안건이 VOC인지는 data.js의 vocTitles(안건 제목)로 확인한다.
+  var VOC_DEFAULT = ["시각장애 학생 교안·시험자료 접근", "시험·퀴즈·과제 응시 불편", "강의평가 오류와 시험 응시"];
+
+  function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+
+  function vocTitles() {
+    var snap = window.__AGENDA_SNAPSHOT;
+    var t = snap && snap.vocTitles;
+    return (t && t.length) ? t : VOC_DEFAULT;
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  // 날짜 순서는 처음 나온 순서를 지키고, 같은 회의 안에서는 비VOC → VOC 순으로 다시 세운다.
+  function numberItems(items) {
+    var titles = vocTitles(), groups = [], index = {}, i, j;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i], title = norm(it.title), voc = false;
+      for (j = 0; j < titles.length; j++) {
+        var t = norm(titles[j]);
+        if (t && title.indexOf(t) >= 0) { voc = true; break; }
+      }
+      it.voc = voc;
+      var key = norm(it.date) || "날짜 미정";
+      if (!index[key]) { index[key] = { main: [], voc: [] }; groups.push(index[key]); }
+      (voc ? index[key].voc : index[key].main).push(it);
+    }
+    var out = [];
+    for (i = 0; i < groups.length; i++) {
+      var g = groups[i], n = 0, v = 0;
+      for (j = 0; j < g.main.length; j++) { g.main[j].no = pad2(++n); out.push(g.main[j]); }
+      for (j = 0; j < g.voc.length; j++) { g.voc[j].no = "VOC " + pad2(++v); out.push(g.voc[j]); }
+    }
+    return out;
+  }
+
   function toItems(raw) {
     var out = [];
     for (var i = 0; i < raw.length; i++) {
@@ -281,7 +324,7 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
       };
       if (item.date || item.title || item.body || item.decision || item.status) out.push(item);
     }
-    return out;
+    return numberItems(out);
   }
 
   function applyLive(data) {
@@ -349,8 +392,12 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
       var html = "";
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
+        var no = r.no || pad2(i + 1);
+        var numHtml = r.voc
+          ? '<div class="num voc"><span class="voc-tag">VOC</span>' + esc(no.replace(/^VOC\s*/, "")) + '</div>'
+          : '<div class="num">' + esc(no) + '</div>';
         html += '<article>' +
-          '<div class="num">' + (i + 1 < 10 ? "0" : "") + (i + 1) + '</div>' +
+          numHtml +
           '<div>' +
             '<h3>' + esc(r.title || "제목 없음") + '</h3>' +
             (r.who ? '<p class="who">제안 · ' + esc(r.who) + '</p>' : '') +
