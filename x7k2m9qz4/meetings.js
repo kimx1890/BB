@@ -5,5 +5,6 @@
    page는 사이트 루트(x7k2m9qz4/) 기준 경로입니다. */
 window.__MEETINGS = [
   { date: "2026-11-30", page: "reports/2026-11-30.html", label: "2026. 11. 30. MON / 리더십캠프 결과보고" },
-  { date: "2026-12-14", page: "reports/2026-12-14.html", label: "2026. 12. 14. MON / 교무회의" }
+  { date: "2026-12-14", page: "reports/2026-12-14.html", label: "2026. 12. 14. MON / 교무회의" },
+  { date: "2026-12-21", page: "reports/2026-11-30.html", label: "2026. 12. 21. MON / TEST-임시" }
 ];
