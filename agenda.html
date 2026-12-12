@@ -35,6 +35,8 @@ nav a.back:hover{background:#111;color:#fff;text-decoration:none}
 .section h2{font-size:clamp(44px,6.4vw,105px);line-height:1;margin:0 0 50px;letter-spacing:-.075em;font-weight:800}
 .agenda{border-top:1px solid #111}
 .agenda article{display:grid;grid-template-columns:90px 1fr 130px;gap:20px;padding:32px 0;border-bottom:1px solid #777;align-items:start}
+.agenda .grp-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:2px solid #111;padding:26px 0 10px;font-size:12px;letter-spacing:.12em;font-weight:800}
+.agenda .grp-head .grp-note{font-weight:700;color:#555;letter-spacing:.06em}
 .agenda .num{font-size:34px;font-weight:800}
 .agenda .num.voc{font-size:30px;line-height:1.05}
 .agenda .num .voc-tag{display:block;font-size:11px;letter-spacing:.14em;color:var(--orange);font-weight:800;margin-bottom:3px}
@@ -389,13 +391,22 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
         (source === "snapshot" ? '<small>화면 기준 ' + esc(stamp(snapshotAt)) + '. 시트가 공개로 열리면 실시간으로 바뀝니다.</small>' : '') +
         '</div>';
     } else {
-      var html = "";
+      var html = "", prevDay = "", groupSize = {};
+      for (var g0 = 0; g0 < rows.length; g0++) {
+        var k0 = norm(rows[g0].date) || "날짜 미정";
+        groupSize[k0] = (groupSize[k0] || 0) + 1;
+      }
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
         var no = r.no || pad2(i + 1);
         var numHtml = r.voc
           ? '<div class="num voc"><span class="voc-tag">VOC</span>' + esc(no.replace(/^VOC\s*/, "")) + '</div>'
           : '<div class="num">' + esc(no) + '</div>';
+        var day = norm(r.date) || "날짜 미정";
+        if (day !== prevDay) {
+          html += '<div class="grp-head"><span>' + esc(day) + '</span><span class="grp-note">' + (groupSize[day] || 0) + '건</span></div>';
+          prevDay = day;
+        }
         html += '<article>' +
           numHtml +
           '<div>' +
