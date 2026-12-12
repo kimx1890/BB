@@ -496,7 +496,7 @@ details.apx-details>summary .apx-sum-note{margin-left:auto;font-size:12px;font-w
       +'<div><dt>비고</dt><dd>'+pill(c)+'</dd></div></dl></div>'
       +'<section class="step"><h5 class="step-title">STEP 1<small>학생 문의와 1차 상담</small></h5>'
       +'<div class="qa-cols"><div class="colh" aria-hidden="true"></div><div class="colh">학생 문의</div><div class="colh">1차 상담</div>'+rows+'</div></section>'
-      +'<section class="step"><h5 class="step-title">STEP 2<small>2차 상담 · 제안 (팀별)</small></h5><div class="teams-wrap"><div class="teams">'+teams+'</div></div></section>'
+      +'<section class="step"><h5 class="step-title">STEP 2<small>2차 상담 · 제안'+((c.second||[]).length>1?' (팀별)':'')+'</small></h5><div class="teams-wrap"><div class="teams">'+teams+'</div></div></section>'
       +'<section class="step"><h5 class="step-title">비고</h5><div class="remark">'+pill(c)+'<p>'+(c.remark?linkify(hl(c.remark)):'추가 메모 없음')+'</p>'
       +toolsHtml(c)
       +'</div></section>'
