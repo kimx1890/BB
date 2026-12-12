@@ -96,21 +96,12 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
   color:var(--ink,#111);
   background:#fff;
   border:1px solid #fff;
+  border-top:3px solid var(--mg,#c9d2b4);
   border-radius:10px;
   box-shadow:0 5px 12px -12px rgba(16,16,16,.55);
   transition:transform .16s ease,box-shadow .16s ease;
 }
-/* 달 묶음 색: 칸 위쪽 얇은 띠 + 월 라벨 글자색 */
-.wk-y::before{
-  content:"";
-  position:absolute;
-  top:0;
-  left:12px;
-  right:12px;
-  height:3px;
-  border-radius:0 0 3px 3px;
-  background:var(--mg,#c9d2b4);
-}
+/* 달 묶음 색: 칸 위쪽 얇은 띠(border-top) + 월 라벨 글자색 */
 .wk-y.mg-a{--mg:#8fc3dc;--mg-ink:#1f6a8c}
 .wk-y.mg-b{--mg:#b9d038;--mg-ink:#6b7c14}
 .wk-y.mg-c{--mg:#ff8f78;--mg-ink:#b6402a}
@@ -128,7 +119,7 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
   font-variant-numeric:tabular-nums;
 }
 .wk-y.is-past{color:#a6a6a0}
-.wk-y.is-past::before{opacity:.5}
+.wk-y.is-past{border-top-width:2px}
 .wk-y.is-past .wk-m{opacity:.75}
 .wk-y.is-current{
   background:var(--ink,#111);
@@ -138,7 +129,6 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
   transform:translateY(-2px);
   z-index:1;
 }
-.wk-y.is-current::before{left:10px;right:10px}
 .wk-y.is-current .wk-m{color:rgba(255,255,255,.78)}
 .wk-y.has-material .wk-d{text-decoration:underline;text-underline-offset:2px}
 a.wk-y{cursor:pointer}
@@ -168,7 +158,6 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;
 @media(max-width:1180px){
  .week-year{gap:5px}
  .wk-y{padding:8px 2px 7px;border-radius:9px;min-height:40px}
- .wk-y::before{left:9px;right:9px}
  .wk-y .wk-d{font-size:11.5px}
  .wk-y .wk-m{font-size:8.5px;letter-spacing:.02em}
  .week-cell{padding:18px 18px 20px;border-radius:12px}
@@ -188,7 +177,7 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;
  a.week-cell .week-symbol{margin-right:12px}
  .week-year{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
  .wk-y{padding:7px 1px 6px;border-radius:8px;min-height:38px}
- .wk-y::before{left:7px;right:7px;height:2.5px}
+ .wk-y{border-top-width:2.5px}
  .wk-y .wk-m{font-size:8.5px;min-height:11px;letter-spacing:0}
  .wk-y .wk-d{font-size:10.5px}
  .wk-y .wk-dot{top:5px;right:4px;width:4px;height:4px}
