@@ -23,8 +23,11 @@
   box-shadow:0 8px 18px -16px rgba(16,16,16,.55);
 }
 .week-cell+.week-cell{border-left:1px solid #fff}
-.week-cell.is-empty{opacity:.62;cursor:default}
-.week-cell.is-empty .week-date{text-decoration:none}
+.week-cell.is-empty{cursor:default;color:#8d8d82}
+.week-cell.is-empty .week-label{color:#9a9a8e}
+.week-cell.is-empty .week-date{text-decoration:none;color:#9a9a8e}
+.week-cell.is-empty .week-range{color:#a3a397}
+.week-cell.is-empty .week-symbol{opacity:.35}
 .week-cell.is-current{
   background:var(--ink,#111);
   color:#fff;
