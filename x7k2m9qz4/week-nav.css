@@ -5,11 +5,11 @@
 /* ── 달 묶음 세 색 (칸 배경·테두리·글자) ──
    1·4·7·10월 A(하늘) / 2·5·8·11월 B(연한 라임) / 3·6·9·12월 C(연한 살구) */
 .mg-a{--cell-bg:#dceef8;--cell-bd:#c3e0ee;--cell-hover:#cde7f5;
-       --cell-ink:#1c5a78;--cell-ink-soft:#35708e;--cell-past:#4a7f99;--cell-past-soft:#6b98ad}
+       --cell-ink:#1c5a78;--cell-ink-soft:#35708e;--cell-past:#3f738b;--cell-past-soft:#67929f}
 .mg-b{--cell-bg:#eef2c4;--cell-bd:#dbe4ae;--cell-hover:#e6ebaf;
-       --cell-ink:#5f6f12;--cell-ink-soft:#6c7c1f;--cell-past:#82903c;--cell-past-soft:#97a35d}
+       --cell-ink:#5f6f12;--cell-ink-soft:#6c7c1f;--cell-past:#72802a;--cell-past-soft:#8b9752}
 .mg-c{--cell-bg:#ffe1d8;--cell-bd:#f7cabe;--cell-hover:#ffd5c8;
-       --cell-ink:#9c4030;--cell-ink-soft:#a8503e;--cell-past:#b26a5b;--cell-past-soft:#c5847a}
+       --cell-ink:#9c4030;--cell-ink-soft:#a8503e;--cell-past:#a55b4a;--cell-past-soft:#bd8175}
 
 /* ── 3주 보기: 지난주·이번 주·다음 주 ── */
 .week-list{
@@ -183,7 +183,7 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;
  .week-year{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
  .wk-y{padding:5px 5px 4px;border-radius:2px;min-height:37px}
  .wk-y .wk-m{font-size:7px;min-height:9px;letter-spacing:.06em}
- .wk-y .wk-d{font-size:10.5px}
+ .wk-y .wk-d{font-size:11px}
  .wk-y .wk-dot{top:4px;right:4px;width:4px;height:4px}
  .week-timeline .week-year-legend{font-size:11px}
 }
