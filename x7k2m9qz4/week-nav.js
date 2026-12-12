@@ -46,6 +46,8 @@
     var cell = smallCells[i];
     if (!cell) return;
     var d = mondayOf(offset);
+    // 달 묶음 색: 1·4·7·10월 A / 2·5·8·11월 B / 3·6·9·12월 C (그 주 월요일 기준)
+    cell.classList.add(['mg-a', 'mg-b', 'mg-c'][d.getUTCMonth() % 3]);
     if (offset === 0) { cell.setAttribute('aria-current', 'page'); return; }   // 지금 보는 주 — 링크 아님
     var href = hrefFor(d);
     if (!href) { cell.classList.add('is-empty'); return; }                      // 자료 없음 — 링크 아님

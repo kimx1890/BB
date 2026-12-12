@@ -1,6 +1,15 @@
 /* 주간 캘린더의 링크·보기 전환 (week-nav.js가 붙입니다)
    바깥 틀·머리·전환 버튼·범례는 원래 디자인 그대로,
-   날짜 칸(주 칸·52주 칸)만 흰 카드 + 둥근 모서리로 다듬습니다. */
+   날짜 칸은 색면 블록 + 같은 계열 1px 선으로만 구분합니다(그림자·그라데이션 없음). */
+
+/* ── 달 묶음 세 색 (칸 배경·테두리·글자) ──
+   1·4·7·10월 A(하늘) / 2·5·8·11월 B(연한 라임) / 3·6·9·12월 C(연한 살구) */
+.mg-a{--cell-bg:#dceef8;--cell-bd:#c3e0ee;--cell-hover:#cde7f5;
+       --cell-ink:#1c5a78;--cell-ink-soft:#35708e;--cell-past:#56869e;--cell-past-soft:#6f9bb0}
+.mg-b{--cell-bg:#eef2c4;--cell-bd:#dbe4ae;--cell-hover:#e6ebaf;
+       --cell-ink:#5f6f12;--cell-ink-soft:#6c7c1f;--cell-past:#8a9647;--cell-past-soft:#9aa45f}
+.mg-c{--cell-bg:#ffe1d8;--cell-bd:#f7cabe;--cell-hover:#ffd5c8;
+       --cell-ink:#9c4030;--cell-ink-soft:#a8503e;--cell-past:#ba7062;--cell-past-soft:#c9897b}
 
 /* ── 3주 보기: 지난주·이번 주·다음 주 ── */
 .week-list{
@@ -12,27 +21,30 @@
 }
 .week-cell{
   position:relative;
-  padding:22px 24px 25px;
+  padding:20px 22px 22px;
   min-width:0;
   display:flex;
   flex-direction:column;
   gap:10px;
-  background:#fff;
-  border:1px solid #fff;
-  border-radius:14px;
-  box-shadow:0 8px 18px -16px rgba(16,16,16,.55);
+  color:var(--cell-ink,#111);
+  background:var(--cell-bg,#fff);
+  border:1px solid var(--cell-bd,#e6e4da);
+  border-top:3px solid var(--cell-ink,#111);
+  border-radius:6px;
+  box-shadow:none;
 }
-.week-cell+.week-cell{border-left:1px solid #fff}
-.week-cell.is-empty{cursor:default;color:#8d8d82}
-.week-cell.is-empty .week-label{color:#9a9a8e}
-.week-cell.is-empty .week-date{text-decoration:none;color:#9a9a8e}
-.week-cell.is-empty .week-range{color:#a3a397}
+.week-cell+.week-cell{border-left:1px solid var(--cell-bd,#e6e4da)}
+.week-cell.is-empty{cursor:default;color:var(--cell-past,#8d8d82)}
+.week-cell.is-empty .week-label{color:var(--cell-past-soft,#9a9a8e)}
+.week-cell.is-empty .week-date{text-decoration:none;color:var(--cell-past,#9a9a8e)}
+.week-cell.is-empty .week-range{color:var(--cell-past-soft,#a3a397)}
 .week-cell.is-empty .week-symbol{opacity:.35}
 .week-cell.is-current{
   background:var(--ink,#111);
   color:#fff;
-  border-color:rgba(255,255,255,.88);
-  box-shadow:0 12px 24px -16px rgba(0,0,0,.7);
+  border-color:var(--ink,#111);
+  border-top-color:var(--ink,#111);
+  box-shadow:none;
 }
 .week-cell .week-symbol{opacity:.7}
 
@@ -40,24 +52,21 @@ a.week-cell{
   color:inherit;
   text-decoration:none;
   cursor:pointer;
-  transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;
+  transition:background-color .16s ease,border-color .16s ease;
 }
 a.week-cell::after{
   content:"";
   position:absolute;
-  top:16px;
-  right:16px;
+  top:15px;
+  right:15px;
   width:6px;
   height:6px;
-  border-radius:50%;
   background:var(--orange,#ff4932);
-  box-shadow:0 0 0 3px rgba(255,73,50,.14);
 }
 a.week-cell .week-symbol{margin-right:15px;opacity:.4}
 a.week-cell:hover{
-  background:#fff;
-  transform:translateY(-2px);
-  box-shadow:0 18px 28px -18px rgba(16,16,16,.5);
+  background:var(--cell-hover,#f4f2ea);
+  border-color:var(--cell-ink,#111);
 }
 a.week-cell:hover .week-date{text-decoration:underline;text-underline-offset:.14em;text-decoration-thickness:2px}
 a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:3px}
@@ -77,75 +86,71 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 .week-year{
   display:grid;
   grid-template-columns:repeat(13,minmax(0,1fr));
-  gap:6px;
+  gap:5px;
   background:none;
   border:0;
 }
 .wk-y{
   display:flex;
   flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:1px;
-  padding:9px 3px 8px;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:2px;
+  padding:7px 7px 6px;
   min-width:0;
-  min-height:44px;
-  text-align:center;
+  min-height:46px;
+  text-align:left;
   text-decoration:none;
   position:relative;
-  color:var(--ink,#111);
-  background:#fff;
-  border:1px solid #fff;
-  border-top:3px solid var(--mg,#c9d2b4);
-  border-radius:10px;
-  box-shadow:0 5px 12px -12px rgba(16,16,16,.55);
-  transition:transform .16s ease,box-shadow .16s ease;
+  color:var(--cell-ink,#111);
+  background:var(--cell-bg,#fff);
+  border:1px solid var(--cell-bd,#e6e4da);
+  border-radius:3px;
+  box-shadow:none;
+  transition:background-color .16s ease,border-color .16s ease;
 }
-/* 달 묶음 색: 칸 위쪽 얇은 띠(border-top) + 월 라벨 글자색 */
-.wk-y.mg-a{--mg:#8fc3dc;--mg-ink:#1f6a8c}
-.wk-y.mg-b{--mg:#b9d038;--mg-ink:#6b7c14}
-.wk-y.mg-c{--mg:#ff8f78;--mg-ink:#b6402a}
+/* 달 묶음 색은 칸 배경으로 (위쪽 띠 없음) */
 .wk-y .wk-m{
   display:block;
-  min-height:12px;
-  font:800 9px/1.25 Arial,'Malgun Gothic',sans-serif;
-  letter-spacing:.06em;
-  color:var(--mg-ink,#6b7c14);
+  min-height:11px;
+  font:800 8.5px/1.1 Arial,'Malgun Gothic',sans-serif;
+  letter-spacing:.14em;
+  color:var(--cell-ink-soft,#5a5a52);
 }
 .wk-y .wk-d{
   display:block;
-  font:800 13px/1.15 Arial,'Malgun Gothic',sans-serif;
-  letter-spacing:-.02em;
+  font:800 14px/1 Arial,'Malgun Gothic',sans-serif;
+  letter-spacing:-.03em;
   font-variant-numeric:tabular-nums;
+  color:var(--cell-ink,#111);
 }
-.wk-y.is-past{color:#a6a6a0}
-.wk-y.is-past{border-top-width:2px}
-.wk-y.is-past .wk-m{opacity:.75}
+.wk-y.is-past{color:var(--cell-past,#a6a6a0)}
+.wk-y.is-past .wk-d{color:var(--cell-past,#a6a6a0)}
+.wk-y.is-past .wk-m{color:var(--cell-past-soft,#a6a6a0)}
 .wk-y.is-current{
   background:var(--ink,#111);
   color:#fff;
-  border-color:rgba(255,255,255,.9);
-  box-shadow:0 10px 20px -14px rgba(0,0,0,.7);
-  transform:translateY(-2px);
+  border-color:var(--ink,#111);
+  box-shadow:none;
   z-index:1;
 }
-.wk-y.is-current .wk-m{color:rgba(255,255,255,.78)}
+.wk-y.is-current .wk-d{color:#fff}
+.wk-y.is-current .wk-m{color:rgba(255,255,255,.82)}
 .wk-y.has-material .wk-d{text-decoration:underline;text-underline-offset:2px}
 a.wk-y{cursor:pointer}
 a.wk-y:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 20px -14px rgba(16,16,16,.6);
+  background:var(--cell-hover,#f4f2ea);
+  border-color:var(--cell-ink,#111);
 }
 a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;z-index:2}
 .wk-y .wk-dot{
   position:absolute;
-  top:7px;
+  top:6px;
   right:6px;
   width:5px;
   height:5px;
-  border-radius:50%;
   background:var(--orange,#ff4932);
-  box-shadow:0 0 0 2px #fff;
+  box-shadow:0 0 0 2px var(--cell-bg,#fff);
 }
 .wk-y.is-current .wk-dot{box-shadow:0 0 0 2px rgba(255,255,255,.9)}
 
@@ -156,11 +161,11 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;
 
 /* ── 좁은 데스크톱 ── */
 @media(max-width:1180px){
- .week-year{gap:5px}
- .wk-y{padding:8px 2px 7px;border-radius:9px;min-height:40px}
- .wk-y .wk-d{font-size:11.5px}
- .wk-y .wk-m{font-size:8.5px;letter-spacing:.02em}
- .week-cell{padding:18px 18px 20px;border-radius:12px}
+ .week-year{gap:4px}
+ .wk-y{padding:6px 6px 5px;border-radius:3px;min-height:42px}
+ .wk-y .wk-d{font-size:12px}
+ .wk-y .wk-m{font-size:8px;letter-spacing:.1em}
+ .week-cell{padding:17px 17px 19px;border-radius:5px}
 }
 
 /* ── 모바일: 7×8 ── */
@@ -168,22 +173,20 @@ a.wk-y:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset:2px;
  .week-timeline-head{gap:10px;flex-wrap:wrap}
  .week-view-switch button{font-size:10px;padding:7px 8px}
  .week-list{gap:8px}
- .week-cell{padding:13px 12px 14px;border-radius:12px;gap:9px}
+ .week-cell{padding:12px 11px 13px;border-radius:5px;gap:9px}
  .week-cell .week-label{font-size:10px;letter-spacing:0}
  .week-cell .week-symbol{font-size:14px}
  .week-cell .week-date{font-size:clamp(19px,5.6vw,27px);letter-spacing:-.07em}
  .week-cell .week-range{font-size:10px;line-height:1.25}
- a.week-cell::after{top:12px;right:12px;width:5px;height:5px}
+ a.week-cell::after{top:11px;right:11px;width:5px;height:5px}
  a.week-cell .week-symbol{margin-right:12px}
- .week-year{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
- .wk-y{padding:7px 1px 6px;border-radius:8px;min-height:38px}
- .wk-y{border-top-width:2.5px}
- .wk-y .wk-m{font-size:8.5px;min-height:11px;letter-spacing:0}
+ .week-year{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ .wk-y{padding:5px 5px 4px;border-radius:2px;min-height:37px}
+ .wk-y .wk-m{font-size:7px;min-height:9px;letter-spacing:.06em}
  .wk-y .wk-d{font-size:10.5px}
- .wk-y .wk-dot{top:5px;right:4px;width:4px;height:4px}
+ .wk-y .wk-dot{top:4px;right:4px;width:4px;height:4px}
  .week-timeline .week-year-legend{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
  a.week-cell,a.wk-y{transition:none}
- a.week-cell:hover,a.wk-y:hover{transform:none}
 }
