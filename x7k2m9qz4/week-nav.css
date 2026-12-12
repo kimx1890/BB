@@ -22,7 +22,7 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 
 /* ── 3주 보기 캘린더 + 오른쪽 연도 버튼 ── */
 .cal-row{display:flex;align-items:flex-start;gap:12px}
-.cal-main{flex:1 1 auto;min-width:0}
+.cal-main{flex:1 1 0%;min-width:0}
 .cal-rail{display:flex;gap:6px;flex:none;padding-top:2px}
 .cal-year-btn{
   appearance:none;border:1px solid var(--ink,#111);border-radius:0;background:transparent;color:inherit;
