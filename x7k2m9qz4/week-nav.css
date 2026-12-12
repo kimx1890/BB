@@ -37,7 +37,7 @@ a.week-cell:focus-visible{outline:3px solid var(--orange,#ff4932);outline-offset
 
 /* 1년 보기에서는 연도 버튼을 표 위 오른쪽에 두고 표가 폭을 다 쓰게 합니다 */
 .week-timeline[data-view="year"] .cal-row{flex-direction:column;align-items:stretch}
-.week-timeline[data-view="year"] .cal-rail{align-self:flex-end;padding:0 0 8px}
+.week-timeline[data-view="year"] .cal-rail{align-self:flex-end;order:-1;padding:0 0 9px}
 
 /* ── 3주 보기 / 1년 보기 전환 (예전 그대로) ── */
 .week-timeline-head .year{margin-left:auto}
