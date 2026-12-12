@@ -428,7 +428,8 @@ footer{background:var(--lime);padding:28px 3vw;display:flex;justify-content:spac
       var d = "";
       for (var k = 0; k < decs.length; k++) {
         d += '<li><b>' + ("0" + (k + 1)).slice(-2) + '</b><span>' + esc(decs[k].decision) +
-          (decs[k].title ? '<br><span style="color:#555;font-size:13px">' + esc(decs[k].title) + '</span>' : '') +
+          (decs[k].title ? '<br><span style="color:#555;font-size:13px">' +
+            (decs[k].date ? esc(decs[k].date) + ' · ' : '') + esc(decs[k].title) + '</span>' : '') +
           '</span></li>';
       }
       decList.innerHTML = d;
