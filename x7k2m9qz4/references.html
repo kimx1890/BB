@@ -47,7 +47,7 @@ main{padding:clamp(40px,6vw,80px) 3vw 100px}
 <header><strong>SCU / STUDENT SUPPORT</strong><nav><a class="back-main" href="index.html">← 이번 주 보고</a><a class="nav-out" href="agenda.html">교무회의 안건표 ↗</a><a class="nav-out" href="references.html" aria-current="page">참고자료</a></nav></header>
 <div class="top"><div class="eyebrow">SEJONG CYBER UNIVERSITY / REFERENCES</div><h1>REFER<br/>ENCES<span>.</span></h1><p>회의에서 함께 볼 참고자료를 모아 둡니다.</p></div>
 <main><ol class="ref-list" id="refs"></ol></main>
-<script src="references.js?v=1"></script>
+<script src="references.js?v=2"></script>
 <script>
 (function(){
   var list=document.getElementById('refs');
@@ -55,7 +55,7 @@ main{padding:clamp(40px,6vw,80px) 3vw 100px}
   if(!refs.length){list.outerHTML='<p class="empty">아직 올린 참고자료가 없습니다.</p>';return;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   refs.forEach(function(r,i){
-    var n=refs.length-i;
+    var n=i+1;
     var d=(r.added||'').split('-');
     var li=document.createElement('li');
     li.innerHTML='<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+
