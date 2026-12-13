@@ -8,9 +8,9 @@ window.__REFERENCES = [
     added: "2026-12-13"
   },
   {
-    title: "챗지피티의 공부하기 모드 — 교육공학 도구와 AI 튜터 활용",
-    url: "https://claude.ai/artifact/NPtH33w7KFHdXmVtviui3Q",
-    note: "",
+    title: "NaMoGu Learning Lab — 나도 모르는 나의 구매심리 (학습활동·평가)",
+    url: "https://namogu-learning-assessment-2026.woodsycream22.chatgpt.site",
+    note: "주차별 학습활동·형성 퀴즈·사례 설계 시연",
     added: "2026-12-13"
   }
 ];
