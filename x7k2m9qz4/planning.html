@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>기획 | 학생지원처 주간업무보고</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--blue:#d7edf6;--lime:#b9d038;--orange:#ff4932;--ink:#101010;--cream:#faf9f3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:rgba(250,249,243,.96);border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:18px 3vw;font-size:13px;letter-spacing:.08em}
+header strong{font-size:16px}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav a:hover{text-decoration:underline}
+.back-main{font-weight:800;color:var(--orange);letter-spacing:.04em}
+.nav-out{border:1px solid #111;border-radius:100px;padding:5px 11px;font-weight:800;white-space:nowrap}
+.nav-out:hover{background:#111;color:#fff;text-decoration:none}
+.nav-out[aria-current]{background:#111;color:#fff}
+.top{background:var(--blue);padding:clamp(48px,7vw,96px) 3vw clamp(40px,5vw,70px)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;margin-bottom:22px}
+h1{margin:0;font-size:clamp(54px,10vw,150px);line-height:.88;letter-spacing:-.075em;font-weight:900}
+h1 span{color:var(--orange)}
+.top p{margin:26px 0 0;font:700 clamp(19px,2.2vw,28px)/1.5 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.03em;word-break:keep-all}
+main{padding:clamp(40px,6vw,80px) 3vw 100px}
+.ref-list{list-style:none;margin:0;padding:0;border-top:3px solid #111}
+.ref-list li{border-bottom:1px solid #111}
+.ref-list a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:22px;align-items:center;padding:30px 6px}
+.ref-list a:hover{background:#fff}
+.ref-list a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ref-num{font:900 clamp(30px,4vw,54px)/1 Arial,sans-serif;letter-spacing:-.06em;color:var(--orange)}
+.ref-title{font:800 clamp(21px,2.7vw,36px)/1.3 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.045em;word-break:keep-all}
+.ref-note{margin-top:8px;font:500 clamp(15px,1.5vw,18px)/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:#333;word-break:keep-all}
+.ref-meta{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#666}
+.ref-go{border:1px solid #111;border-radius:100px;padding:10px 18px;font-size:13px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.ref-list a:hover .ref-go{background:#111;color:#fff}
+.empty{padding:40px 6px;font:500 18px/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:#555}
+@media(max-width:700px){
+ nav{gap:12px;font-size:11px}
+ .top,main{padding-left:6vw;padding-right:6vw}
+ .ref-list a{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:22px 2px}
+ .ref-go{grid-column:2;justify-self:start;padding:8px 14px;font-size:12px}
+}
+</style>
+<style>header strong a.brand-home{color:inherit;text-decoration:none;font-weight:inherit;font-size:inherit;letter-spacing:inherit;border:0;background:none}header strong a.brand-home:hover,header strong a.brand-home:focus,header strong a.brand-home:visited{color:inherit;text-decoration:none;background:none}</style></head><body>
+<header><strong><a class="brand-home" href="https://home.sjcu.ac.kr/ko/index.do" target="_blank" rel="noopener noreferrer">SJCU</a> / STUDENT SUPPORT</strong><nav><a class="back-main" href="index.html">← 이번 주 보고</a><a class="nav-out" href="agenda.html">교무회의 안건표 ↗</a><a class="nav-out" href="references.html">참고자료 ↗</a><a class="nav-out" href="planning.html" aria-current="page">기획</a></nav></header>
+<div class="top"><div class="eyebrow">SEJONG CYBER UNIVERSITY / PLANNING</div><h1>PLAN<br/>NING<span>.</span></h1><p>학생지원처 기획·공모전 관련 링크를 모아 둡니다.</p></div>
+<main><ol class="ref-list" id="refs"></ol></main>
+<script src="planning.js?v=1"></script>
+<script>
+(function(){
+  var list=document.getElementById('refs');
+  var refs=window.__PLANNING||[];
+  if(!refs.length){list.outerHTML='<p class="empty">아직 올린 기획 자료가 없습니다.</p>';return;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  refs.forEach(function(r,i){
+    var n=i+1;
+    var d=(r.added||'').split('-');
+    var li=document.createElement('li');
+    li.innerHTML='<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+
+      '<span class="ref-num">'+(n<10?'0':'')+n+'</span>'+
+      '<span><span class="ref-title">'+esc(r.title)+'</span>'+
+      (r.note?'<span class="ref-note" style="display:block">'+esc(r.note)+'</span>':'')+
+      (d.length===3?'<span class="ref-meta" style="display:block">'+d[0]+'. '+(+d[1])+'. '+(+d[2])+'. 등록</span>':'')+
+      '</span><span class="ref-go">열기 ↗</span></a>';
+    list.appendChild(li);
+  });
+})();
+</script>
+</body></html>
