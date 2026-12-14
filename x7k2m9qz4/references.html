@@ -36,6 +36,76 @@ main{padding:clamp(40px,6vw,80px) 3vw 100px}
 .ref-go{border:1px solid #111;border-radius:100px;padding:10px 18px;font-size:13px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
 .ref-list a:hover .ref-go{background:#111;color:#fff}
 .empty{padding:40px 6px;font:500 18px/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:#555}
+/* 앞에 붙는 설계 설명 */
+.note{padding-bottom:clamp(40px,5vw,66px)}
+.note .eyebrow{margin:0 0 14px}
+.note h2{font:900 clamp(30px,4.6vw,62px)/1.12 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.055em;margin:0 0 18px;word-break:keep-all}
+.note h2 span{color:var(--orange)}
+.note-lead{font:700 clamp(16px,1.7vw,20px)/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:#333;margin:0;word-break:keep-all}
+.why{background:var(--blue);padding:clamp(20px,3vw,34px);margin:clamp(22px,3vw,32px) 0 0}
+.why-label{display:inline-block;background:var(--orange);color:#fff;font:800 11.5px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.1em;padding:7px 11px;margin:0 0 14px}
+.why h3{font:900 clamp(19px,2.3vw,28px)/1.35 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.045em;margin:0 0 12px;word-break:keep-all}
+.why p{font:500 clamp(15px,1.5vw,17px)/1.7 'Noto Sans KR','Malgun Gothic',sans-serif;color:#111;margin:0 0 8px;word-break:keep-all}
+.why p:last-child{margin-bottom:0}
+.why b{font-weight:800}
+.why-q{background:#111;color:#fff!important;padding:14px 16px;margin-top:14px!important;font-weight:800!important}
+.why-q b{color:var(--lime)}
+.note-list{list-style:none;margin:clamp(26px,4vw,42px) 0 0;padding:0;border-top:3px solid #111}
+.note-list>li{padding:clamp(20px,2.8vw,30px) 2px;border-bottom:1px solid #111}
+.note-list h3{font:800 clamp(19px,2.2vw,27px)/1.3 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.04em;margin:0 0 10px;word-break:keep-all;display:flex;gap:10px;align-items:baseline}
+.note-list h3:before{content:'';flex:none;width:9px;height:9px;background:var(--orange);transform:translateY(-2px)}
+.note-body{min-width:0}
+.note-body p{font:500 clamp(15px,1.5vw,17px)/1.7 'Noto Sans KR','Malgun Gothic',sans-serif;color:#222;margin:0 0 8px;word-break:keep-all}
+.note-body p:last-child{margin-bottom:0}
+.note-body b{font-weight:800;color:#111}
+.note-foot{font-weight:800!important;color:#111!important;margin-top:10px!important}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.way{padding:clamp(15px,2vw,22px);min-width:0}
+.way-a{background:var(--blue)}
+.way-b{background:var(--lime)}
+.way-tag{display:inline-block;font:800 11.5px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.05em;border:1px solid #111;border-radius:100px;padding:6px 10px;margin-bottom:12px}
+.way p{font-size:clamp(14px,1.4vw,16px);color:#111}
+.way-sub,.way-quote{font-weight:800!important}
+.four{list-style:none;margin:12px 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#111;border:1px solid #111}
+.four li{background:var(--cream);padding:13px 15px;min-width:0;font:500 clamp(14.5px,1.45vw,16.5px)/1.55 'Noto Sans KR','Malgun Gothic',sans-serif;color:#111;word-break:keep-all}
+.four li em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:#555;margin-top:4px}
+.tiers{display:grid;grid-template-columns:1fr 1fr;border:1px solid #111;margin-top:16px;background:#111}
+.tier{background:var(--cream);min-width:0}
+.tier+.tier{border-left:1px solid #111}
+.tier-head{background:#111;color:#fff;padding:13px 16px}
+.tier-head span{display:block;font:800 11.5px/1 Arial,'Malgun Gothic',sans-serif;letter-spacing:.1em;color:var(--lime);margin-bottom:6px}
+.tier-head b{display:block;font:800 clamp(15px,1.6vw,19px)/1.35 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.03em;word-break:keep-all}
+.tier-list{list-style:none;margin:0;padding:0;counter-reset:tier}
+.tier-list li{counter-increment:tier;padding:14px 16px;border-bottom:1px solid #ccc;min-width:0;word-break:keep-all}
+.tier-list li:last-child{border-bottom:0}
+.tier-list b{display:block;font:800 clamp(14.5px,1.5vw,17px)/1.4 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.02em;margin-bottom:4px}
+.tier-list b:before{content:counter(tier) '. ';color:var(--orange)}
+.tier-list span{display:block;font:500 clamp(13.5px,1.35vw,15.5px)/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;color:#333}
+.tier-list em{display:block;font-style:normal;font-weight:800;font-size:12.5px;color:#111;margin-top:6px}
+.flow-label{font:800 12px Arial,'Malgun Gothic',sans-serif!important;letter-spacing:.08em;color:#555!important;margin:18px 0 8px!important}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.flow li{background:#111;color:#fff;font:800 12.5px/1 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.01em;padding:9px 12px;border-radius:100px}
+.flow li:last-child{background:var(--orange)}
+.flow li:not(:last-child):after{content:' →'}
+.eval{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#555;margin:14px 0 12px;border:1px solid #555}
+.eval>div{background:#111;padding:clamp(15px,2vw,22px);min-width:0}
+.eval b{display:block;font:900 clamp(16px,1.9vw,22px)/1.25 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.03em;color:var(--lime);margin-bottom:8px}
+.eval p{color:#eee!important;font-size:clamp(13.5px,1.35vw,15.5px)!important;margin:0!important}
+.todo{background:#111;color:#fff;padding:clamp(22px,3.2vw,38px);margin-top:clamp(24px,3.4vw,38px)}
+.todo .eyebrow{color:var(--lime);margin:0 0 10px}
+.todo h3{font:900 clamp(21px,2.6vw,33px)/1.2 'Noto Sans KR','Malgun Gothic',sans-serif;letter-spacing:-.045em;margin:0 0 16px;color:#fff;word-break:keep-all}
+.todo ol{list-style:none;margin:0;padding:0;counter-reset:todo;border-top:1px solid #666}
+.todo li{counter-increment:todo;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid #3d3d3d;font:500 clamp(14.5px,1.5vw,16.5px)/1.65 'Noto Sans KR','Malgun Gothic',sans-serif;color:#f1f1e9;word-break:keep-all;min-width:0}
+.todo li:before{content:counter(todo,decimal-leading-zero);font:800 12.5px/1.6 Arial,sans-serif;color:var(--orange)}
+.todo li:last-child{border-bottom:0}
+.list-kicker{font:800 12px Arial,'Malgun Gothic',sans-serif;letter-spacing:.12em;color:#555;margin:0 0 10px}
+@media(max-width:700px){
+ .ways,.four,.tiers,.eval{grid-template-columns:1fr}
+ .tier+.tier{border-left:0;border-top:1px solid #111}
+ .note h2{margin-bottom:14px}
+ .note-list h3{gap:8px}
+ .flow li{font-size:11.5px;padding:8px 10px}
+}
 @media(max-width:700px){
  nav{gap:12px;font-size:11px}
  .top,main{padding-left:6vw;padding-right:6vw}
@@ -46,7 +116,32 @@ main{padding:clamp(40px,6vw,80px) 3vw 100px}
 <style>header strong a.brand-home{color:inherit;text-decoration:none;font-weight:inherit;font-size:inherit;letter-spacing:inherit;border:0;background:none}header strong a.brand-home:hover,header strong a.brand-home:focus,header strong a.brand-home:visited{color:inherit;text-decoration:none;background:none}</style></head><body>
 <header><strong><a class="brand-home" href="https://home.sjcu.ac.kr/ko/index.do" target="_blank" rel="noopener noreferrer">SJCU</a> / STUDENT SUPPORT</strong><nav><a class="back-main" href="index.html">← 이번 주 보고</a><a class="nav-out" href="agenda.html">교무회의 안건표 ↗</a><a class="nav-out" href="references.html" aria-current="page">참고자료</a><a class="nav-out" href="planning.html">기획 ↗</a></nav></header>
 <div class="top"><div class="eyebrow">SEJONG CYBER UNIVERSITY / REFERENCES</div><h1>REFER<br/>ENCES<span>.</span></h1><p>회의에서 함께 볼 참고자료를 모아 둡니다.</p></div>
-<main><ol class="ref-list" id="refs"></ol></main>
+<main>
+<section class="note" aria-labelledby="design-title">
+<p class="eyebrow">EDUCATIONAL DESIGN / 먼저 읽을 것</p>
+<h2 id="design-title">AI 튜터를 어떻게 쓸 것인가<br/><span>교육공학적 설계의 틀</span></h2>
+<p class="note-lead">아래 자료를 어떤 눈으로 볼지 — 배경과 설계의 틀을 먼저 적어 둡니다.</p>
+<div class="why">
+<p class="why-label">WHY / 문제 제기</p>
+<h3>지금 왜 이 이야기를 하는가 — AI가 시험을 봐도 통하는 평가</h3>
+<p>지금 우리에게 주어진 큰 이슈는, 학생들이 AI를 쓰기 때문에 지금까지의 평가 방식이 통하지 않는다는 것입니다.</p>
+<p>객관식이든 주관식이든 학생들이 AI로 시험을 봅니다. 그래서 학생이 그 역량과 학습목표를 어느 정도 달성했는지 가려내는 <b>진단이 무의미해지고 있습니다</b>.</p>
+<p>그래서 평가를 <b>진단의 도구로 다시 세우는 것</b>이 이 글의 목적입니다.</p>
+</div>
+<p class="note-lead" style="margin-top:clamp(20px,2.6vw,28px)">이 글은 문제 제기 → 우리 학교 현황 → 다른 방식 → 설계의 두 층 → 평가 → 해야 할 일 순서로 짧게 정리했습니다.</p>
+<ol class="note-list">
+<li><div class="note-body"><h3>지금 우리 학교</h3><p>과목별 AI 튜터를 운영 중입니다. 학생이 궁금한 것을 물으면 <b>AI가 답을 한꺼번에 주는 직답형</b>입니다.</p></div></li>
+<li><div class="note-body"><h3>다른 방식들</h3><p>같은 AI 튜터라도 <b>어떻게 묻고 어떻게 답하게 하느냐</b>에 따라 학습이 달라집니다.</p><div class="ways"><div class="way way-a"><span class="way-tag">ChatGPT · 공부하기(티처) 모드</span><p>교육공학적 도구가 마련되어 있습니다 — 소크라테스식 질문, 스캐폴딩식 답변, 감정 상태에 따른 답변, 게임형, 플래시카드 전달식 등.</p><p class="way-sub">교수자가 골라 줄 수도, 학생이 골라 질문할 수도 있습니다.</p></div><div class="way way-b"><span class="way-tag">칸 아카데미(Khan)</span><p>과외하듯 <b>되묻고 유도하는</b> 소크라테스식 AI 튜터링을 합니다.</p><p class="way-quote">“이건 어떻게 생각해? 한번 생각해볼래?”</p></div></div></div></li>
+<li><div class="note-body"><h3>우리 학교의 경위</h3><p>총장님이 우리 학교도 그런 방식으로 하자고 제안하셨습니다. 실제로 해 보니 그렇게 잘 되지는 않았다고 들었습니다(교수님 본인은 시험해 본 것을 직접 보지는 못함).</p><p>대신 ChatGPT 티처 모드를 시험해 보라는 제시를 받아 테스트해 보니, 교수님이 생각하던 미래의 교육 방식 — <b>교육공학적 접근</b> — 과 맞닿아 있었습니다.</p></div></li>
+<li><div class="note-body"><h3>AI가 콘텐츠를 다 주는 시대에 교수자가 결정할 것</h3><ul class="four"><li><b>무엇을</b> 가르칠지</li><li>어떤 <b>역량</b>을 학생에게 길러 줄지</li><li>그 역량을 위해 어떤 <b>도구</b>를 활용할지</li><li>어떤 <b>단계</b>로 키울지 <em>수행 단계 — 교과과정 안에서 정해집니다</em></li></ul><p class="note-foot">이 네 가지는 교수자가 결정합니다.</p></div></li>
+<li><div class="note-body"><h3>구조 사슬 — 학과 교과과정에서 각 수업으로</h3><p>정하는 일이 두 층으로 나뉩니다. 학과에서 큰 틀을 세우고, 각 수업에서 그것을 그 수업의 언어로 다시 정합니다.</p><div class="tiers"><div class="tier"><div class="tier-head"><span>학과 층</span><b>교과과정을 정할 때</b></div><ol class="tier-list"><li><b>역량</b><span>“우리 학과에 오면 어떤 역량을 키우기 위해 교과과정을 이렇게 만든다” — 목적이자 목표.</span></li><li><b>단계별 수행 단계</b><span>그 역량을 어떤 순서·단계로 개발할지. 교과과정을 만들 때 반드시 함께 정합니다.</span></li></ol></div><div class="tier"><div class="tier-head"><span>교과목 층</span><b>각 수업으로 들어갔을 때</b></div><ol class="tier-list"><li><b>역량</b><span>그 수업을 통해 학생이 얻기를 원하는 역량.</span></li><li><b>각 수업의 목표</b><span>그 역량을 키우기 위한 학습목표.</span></li><li><b>학습 방식과 학습 도구</b><span>목표를 달성하기 위해 수행하는 학습활동과, 그것을 가장 효과적으로 만드는 도구.<em>도구 선택은 교수자가 결정</em></span></li><li><b>평가</b><span>아래 「평가」 — 진단과 촉진.</span></li></ol></div></div><p class="flow-label">SAME CHAIN / 같은 사슬을 순서로 보면</p><ol class="flow"><li>역량</li><li>학습목표</li><li>학습활동</li><li>도달 지점</li><li>학습도구</li><li>평가</li></ol></div></li>
+<li><div class="note-body"><h3>평가 — 가장 중요한 것</h3><p>평가의 목적은 두 가지입니다.</p><div class="eval"><div><b>① 진단</b><p>학생이 지금 그 역량과 학습목표를 어느 정도 달성하고 있는지 파악합니다.</p></div><div><b>② 촉진(push)</b><p>학생을 정말 공부하게끔 미는 힘입니다.</p></div></div><p class="note-foot">그러므로 역량 → 학습목표 → 학습활동 → 도구 → 평가가 서로 어긋나지 않게(정합성) 설계되어야 합니다.</p><p class="note-foot">남는 질문 — AI가 답을 내도 드러나지 않는 것을 <b>어떤 평가로 진단할 것인가</b>, 그리고 <b>어떻게 공부하게 밀 것인가</b>.</p></div></li>
+</ol>
+<div class="todo"><p class="eyebrow">TO DO</p><h3>교수자 / 학교가 해야 할 일</h3><ol><li>무엇을 가르칠지 정합니다. AI가 콘텐츠를 다 주는 시대일수록 범위와 깊이는 교수자가 고릅니다.</li><li>기를 역량과 그 역량의 수행 단계를 교과과정에 먼저 세웁니다. 이 둘이 교과과정의 두 축입니다.</li><li>수업마다 역량 → 학습목표 → 학습활동을 잇고, 그 목표에 가장 효과적인 학습도구(AI 튜터 포함)를 고릅니다.</li><li>평가를 진단과 촉진 두 목적으로 설계하고, 역량·목표·활동·도구와 어긋나지 않게 맞춥니다.</li><li>AI 튜터를 직답형에서 되묻고 유도하는 방식으로 바꾸는 일을 수업 단위에서 시험해 보고, 그 결과를 다음 설계에 반영합니다.</li></ol></div>
+</section>
+<p class="list-kicker">REFERENCES / 01–03</p>
+<ol class="ref-list" id="refs"></ol>
+</main>
 <script src="references.js?v=4"></script>
 <script>
 (function(){
