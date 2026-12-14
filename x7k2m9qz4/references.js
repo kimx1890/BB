@@ -8,15 +8,15 @@ window.__REFERENCES = [
     added: "2026-12-13"
   },
   {
-    title: "매장 관리와 VMD — 13회차 수업 홈",
-    url: "https://claude.ai/artifact/CZPmGZh2aQjetj1Gve2jMe",
-    note: "매장 성과 방정식·사례 매장 A/B·13회차 강의",
-    added: "2026-12-13"
-  },
-  {
     title: "NaMoGu Learning Lab — 나도 모르는 나의 구매심리 (학습활동·평가)",
     url: "https://namogu-learning-assessment-2026.woodsycream22.chatgpt.site",
     note: "주차별 학습활동·형성 퀴즈·사례 설계 시연",
+    added: "2026-12-13"
+  },
+  {
+    title: "매장 관리와 VMD — 13회차 수업 홈",
+    url: "https://claude.ai/artifact/CZPmGZh2aQjetj1Gve2jMe",
+    note: "매장 성과 방정식·사례 매장 A/B·13회차 강의",
     added: "2026-12-13"
   }
 ];
