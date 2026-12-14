@@ -238,12 +238,12 @@
       var p = mt.date.split('-');
       var dd = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
       var dateText = p[0] + '. ' + p[1] + '. ' + p[2] + ' / ' + WD[dd.getUTCDay()] + '요일';
-      if (mt.date === here) {
-        return '<div class="item"><span>' + dateText + '</span><span>지금 보고 있는 회의</span></div>';
-      }
-      var name = (mt.label || '').split('/ ')[1] || '회의 자료';
-      return '<div class="item"><span>' + dateText + '</span><a class="arch-link" href="' +
-        new URL(mt.page, root).href + '">' + name + ' · 지난 회의 보기 →</a></div>';
+      var href = new URL(mt.page, root).href;
+      // 날짜 자체가 그 회의 보고서로 가는 링크, 오른쪽은 링크 없는 골자 요약
+      var note = mt.summary || (mt.label || '').split('/ ')[1] || '회의 자료';
+      return '<div class="item"><a class="arch-link" href="' + href + '"' +
+        (mt.date === here ? ' aria-current="page"' : '') + '>' + dateText +
+        '</a><span>' + note + '</span></div>';
     }).join('');
   }
 
