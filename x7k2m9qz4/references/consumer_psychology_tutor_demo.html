@@ -335,6 +335,7 @@ function buildFeedback(v,f,prev){
     if(f.L&&!prev.L)newly.push('손실회피');
     if(f.O&&!prev.O)newly.push('보유 효과');
     if(f.C&&!prev.C)newly.push('쿠폰 사례');
+    if(f.dist&&!prev.dist)newly.push('두 개념 구분');
     if(newly.length){
       h+='<p><b>앞 회차에 없던 것:</b> '+newly.join(', ')+' — 새로 들어갔습니다. 반영이 확인됩니다.</p>';
     }else{
