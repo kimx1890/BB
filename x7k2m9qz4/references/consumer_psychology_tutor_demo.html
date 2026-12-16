@@ -39,14 +39,14 @@ header .brand-sub{display:block;font-family:var(--mono);font-size:9px;letter-spa
 .hero h1{font-family:var(--kr);font-weight:400;font-size:clamp(40px,6.6vw,86px);line-height:1.03;letter-spacing:-.035em;margin:14px 0 14px}
 .hero h1 em{font-style:normal;color:var(--rust)}
 .hero .hand{font-family:var(--hand);font-size:clamp(18px,2.1vw,27px);color:var(--rust);transform:rotate(-2deg);transform-origin:left;margin:0 0 18px}
-.lede{border-left:6px solid var(--mustard);padding:2px 0 2px 14px;font-size:14.5px;margin:0 0 22px;max-width:760px}
-.lede b{font-family:var(--kr);font-weight:400;font-size:19px;letter-spacing:-.02em}
+.lede{border-left:6px solid var(--mustard);padding:2px 0 2px 14px;font-size:14.5px;margin:0 0 22px;max-width:820px}
+.lede b{font-family:var(--kr);font-weight:400;font-size:19px;letter-spacing:-.02em;line-height:1.45}
 .hero-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;font-weight:700;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:9px 0}
-/* ── 6단계 흐름 바 ── */
+/* ── 흐름 바 ── */
 .flow{margin:22px 0 8px}
 .flow-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
-.flow-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.flow-cell{border:2px solid var(--ink);background:var(--paper2);padding:9px 8px 10px;font-size:11.5px;line-height:1.35;font-weight:700;position:relative;min-height:74px;display:flex;flex-direction:column;gap:5px;color:var(--muted)}
+.flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flow-cell{border:2px solid var(--ink);background:var(--paper2);padding:9px 8px 10px;font-size:11.5px;line-height:1.35;font-weight:700;position:relative;min-height:78px;display:flex;flex-direction:column;gap:5px;color:var(--muted)}
 .flow-cell b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink);opacity:.55}
 .flow-cell.now{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
 .flow-cell.now b{opacity:1}
@@ -54,7 +54,7 @@ header .brand-sub{display:block;font-family:var(--mono);font-size:9px;letter-spa
 .flow-cell.done b{color:var(--paper2);opacity:.9}
 .flow-cell.done::after{content:"✓";position:absolute;right:7px;top:6px;font-family:var(--hand);font-size:13px;color:var(--paper2)}
 .progress{height:14px;border:2px solid var(--ink);background:var(--paper2);margin-top:10px;overflow:hidden}
-.progress div{height:100%;width:16.6%;background:repeating-linear-gradient(135deg,var(--rust) 0 8px,var(--mustard) 8px 16px);transition:width .25s ease}
+.progress div{height:100%;width:25%;background:repeating-linear-gradient(135deg,var(--rust) 0 8px,var(--mustard) 8px 16px);transition:width .25s ease}
 /* ── panels ── */
 section.step{margin:24px 0 0;background:var(--paper2);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 22px 24px;display:none}
 section.step.on{display:block}
@@ -72,13 +72,14 @@ section.step.on{display:block}
 .qnote{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);margin:13px 0 0;letter-spacing:.02em}
 textarea{width:100%;min-height:132px;border:2px solid var(--ink);background:var(--paper2);padding:13px 14px;resize:vertical;color:var(--ink);line-height:1.75;font-size:15px}
 textarea[readonly]{background:#efe9da}
-.btn{font-family:var(--mono);font-weight:700;font-size:13px;border:2px solid var(--ink);background:var(--ink);color:var(--paper2);padding:11px 17px;box-shadow:4px 4px 0 var(--rust);transition:box-shadow .15s,transform .15s}
+.btn{font-family:var(--mono);font-weight:700;font-size:13px;border:2px solid var(--ink);background:var(--ink);color:var(--paper2);padding:11px 17px;box-shadow:4px 4px 0 var(--rust);transition:box-shadow .15s,transform .15s;text-align:left}
 .btn.alt{background:var(--paper2);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .btn.mustard{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .btn:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
 .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:4px 4px 0 var(--ink);transform:none}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .small{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+.err{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--rust);margin:8px 0 0}
 /* echo / feedback */
 .echo{border-left:6px solid var(--teal);background:#e8dfcb;padding:12px 14px;font-size:14px;white-space:pre-wrap;margin:0 0 16px;overflow-wrap:anywhere}
 .fb{border:2px solid var(--ink);border-left:10px solid var(--olive);background:#e3e6bd;padding:16px 16px 14px;margin:0 0 18px}
@@ -91,6 +92,16 @@ textarea[readonly]{background:#efe9da}
 .kw.no{background:var(--paper2);color:var(--muted);border-style:dashed}
 .hintbox{border:2px solid var(--ink);border-left:10px solid var(--rust);background:var(--paper);padding:14px 16px;margin:0 0 12px;font-size:14.5px}
 .hintbox b{font-family:var(--mono);font-size:11px;letter-spacing:.05em;display:block;margin-bottom:6px;color:var(--rust)}
+.hintbox b em{font-style:normal;color:var(--ink);opacity:.7}
+/* 반복 회차 카드 */
+.round{border:2px solid var(--ink);background:var(--paper);padding:14px 15px 15px;margin:0 0 14px;box-shadow:4px 4px 0 var(--line)}
+.round.latest{background:var(--paper2);box-shadow:5px 5px 0 var(--ink)}
+.round-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+.round-no{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.04em;background:var(--ink);color:var(--paper);padding:4px 9px}
+.round-ans{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;border-left:5px solid var(--teal);background:#e8dfcb;padding:10px 12px;margin:0 0 12px}
+.round .kw{margin-bottom:4px}
+.fq{border:2px solid var(--ink);border-left:10px solid var(--mustard);background:#f9edbb;padding:12px 14px;margin:12px 0 0;font-size:14.5px}
+.fq b{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;display:block;margin-bottom:5px}
 /* final feedback */
 .scoreline{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
 .score{font-family:var(--en);font-weight:400;font-size:66px;line-height:.9;letter-spacing:0}
@@ -105,12 +116,13 @@ textarea[readonly]{background:#efe9da}
 .log{border-top:2px solid var(--ink);margin-top:6px;padding-top:12px}
 .log .entry{border-bottom:1px solid var(--line);padding:10px 0;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .log .entry b{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;display:block;margin-bottom:3px;color:var(--rust)}
+.log .sumbox{border:2px solid var(--ink);background:var(--paper);padding:12px 14px;font-size:14px;margin:0 0 12px}
 footer{border-top:3px solid var(--ink);background:var(--ink);color:var(--paper);padding:26px 5% 30px;font-family:var(--mono);font-size:11.5px;line-height:1.85}
 footer b{font-family:var(--en);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.02em;display:block;margin-bottom:6px;color:var(--mustard)}
 footer p{max-width:920px;margin:0;color:#cfc4ae}
 footer a{color:var(--mustard)}
 @media(max-width:820px){
- .flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tiles{grid-template-columns:1fr}
  header .brand{font-size:22px}
 }
@@ -125,6 +137,7 @@ footer a{color:var(--mustard)}
  .lede b{font-size:16px}
  section.step{padding:17px 15px 19px;box-shadow:5px 5px 0 var(--ink)}
  .qcard{padding:14px;box-shadow:4px 4px 0 var(--rust)}
+ .round{padding:12px 12px 13px}
  .score{font-size:52px}
  .btn{width:100%;text-align:center;box-shadow:4px 4px 0 var(--ink)}
  .btn:hover{transform:none}
@@ -142,20 +155,18 @@ footer a{color:var(--mustard)}
   <div class="hero">
     <p class="kicker">WEEK 11 · 손실회피 / 보유 효과 / 윤리적 메시지 설계</p>
     <h1>나도 모르는<br>나의 구매<em>심리</em>.</h1>
-    <p class="hand">AI Tutor Demo — 6 Steps</p>
-    <p class="lede"><b>질문 → 답변 → 맞춤 피드백 → 재답변 → 독립 평가 → 최종 피드백</b><br>이해할 때까지 학습하고, 마지막에는 힌트 없이 답한 뒤 교정 피드백을 받는 6단계 흐름입니다.</p>
+    <p class="hand">AI Tutor Demo — 4 Steps</p>
+    <p class="lede"><b>질문 → 답변 → 맞춤 피드백 &amp; 추가 질문 (이해할 때까지 반복) → 힌트 없는 새 문제 평가 → 최종 피드백</b><br>힌트는 횟수 제한 없이 계속 볼 수 있고, 이해할 때까지 답변-피드백-추가 질문을 반복한 뒤 마지막에는 힌트 없이 새 문제로 평가받는 4단계 흐름입니다.</p>
     <div class="hero-meta"><span>NAMoGu Learning Lab</span><span>AI TUTOR DEMO · 시연용</span></div>
   </div>
 
   <div class="flow">
-    <div class="flow-top"><span>6단계 학습 흐름</span><span id="flowCount">STEP 1 / 6</span></div>
+    <div class="flow-top"><span>4단계 학습 흐름</span><span id="flowCount">STEP 1 / 4</span></div>
     <div class="flow-grid" id="flowGrid">
-      <div class="flow-cell now" data-step="1"><b>STEP 1</b>학습 질문</div>
-      <div class="flow-cell" data-step="2"><b>STEP 2</b>학생 답변 입력</div>
-      <div class="flow-cell" data-step="3"><b>STEP 3</b>맞춤형 피드백과 추가 힌트</div>
-      <div class="flow-cell" data-step="4"><b>STEP 4</b>재답변</div>
-      <div class="flow-cell" data-step="5"><b>STEP 5</b>힌트 없는 독립 평가</div>
-      <div class="flow-cell" data-step="6"><b>STEP 6</b>최종 피드백</div>
+      <div class="flow-cell now" data-step="1"><b>STEP 1</b>질문 &amp; 첫 답변</div>
+      <div class="flow-cell" data-step="2"><b>STEP 2</b>맞춤 피드백 &amp; 추가 질문 (이해할 때까지 반복)</div>
+      <div class="flow-cell" data-step="3"><b>STEP 3</b>힌트 없는 새 문제 평가</div>
+      <div class="flow-cell" data-step="4"><b>STEP 4</b>최종 피드백</div>
     </div>
     <div class="progress"><div id="bar"></div></div>
   </div>
@@ -165,7 +176,7 @@ footer a{color:var(--mustard)}
     <div class="step-head">
       <div>
         <span class="step-badge">STEP 01</span>
-        <h2>학습 질문 &amp; 학생 답변 입력</h2>
+        <h2>학습 질문 &amp; 학생 첫 답변</h2>
       </div>
       <div class="chipline"><span class="chip teal">11주차 첫 질문</span><span class="chip">힌트 없이 먼저 답하기</span></div>
     </div>
@@ -176,9 +187,10 @@ footer a{color:var(--mustard)}
     </div>
     <p class="label">학생 답변</p>
     <textarea id="a1" placeholder="예: 쿠폰을 이미 내 것이라고 생각하기 때문에 사라지면 손해처럼 느껴질 것 같습니다. 손실회피 때문에…"></textarea>
+    <p class="err" id="err1" style="display:none"></p>
     <div class="actions">
       <button class="btn" id="btn1" onclick="submitFirst()">첫 답변 제출</button>
-      <span class="small" style="margin:0">제출하면 학생이 쓴 표현을 반영한 맞춤형 피드백이 나옵니다.</span>
+      <span class="small" style="margin:0">제출하면 학생이 쓴 표현을 반영한 맞춤형 피드백과 추가 질문이 나옵니다.</span>
     </div>
   </section>
 
@@ -187,24 +199,29 @@ footer a{color:var(--mustard)}
     <div class="step-head">
       <div>
         <span class="step-badge">STEP 02</span>
-        <h2>맞춤형 피드백과 추가 힌트 &amp; 재답변</h2>
+        <h2>맞춤 피드백 &amp; 추가 질문 — 이해할 때까지 반복</h2>
       </div>
-      <div class="chipline"><span class="chip mustard" id="hintCount">추가 힌트 0회</span><span class="chip">힌트 사용은 감점 없음</span></div>
+      <div class="chipline"><span class="chip mustard" id="roundCount">1회차 답변</span><span class="chip teal" id="hintCount">추가 힌트 0회 · 무제한</span></div>
     </div>
-    <p class="label">내가 쓴 첫 답변</p>
-    <div class="echo" id="echo1"></div>
-    <div class="fb" id="fb1"></div>
-    <p class="label">추가 힌트</p>
-    <div id="hintArea"><p class="small" style="margin-top:0">아직 힌트를 보지 않았습니다. 필요할 때 한 번에 하나씩 열어 보세요.</p></div>
-    <div class="actions"><button class="btn alt" id="btnHint" onclick="showHint()">추가 힌트 보기</button></div>
-    <div style="border-top:2px solid var(--line);margin:20px 0 16px"></div>
-    <p class="label">재답변 — 피드백을 반영해 다시 쓰기</p>
-    <textarea id="a2" placeholder="피드백에서 짚은 부분을 반영해 다시 써 보세요."></textarea>
+    <p class="label">답변 → 피드백 → 추가 질문 반복 기록</p>
+    <div id="loopRounds"></div>
+
+    <p class="label" style="margin-top:16px">추가 힌트 — 횟수 제한 없음</p>
+    <div id="hintArea"></div>
     <div class="actions">
-      <button class="btn" id="btn2" onclick="checkRetry()">재답변 점검받기</button>
-      <button class="btn mustard" id="btn3" onclick="goFinal()">힌트 없는 독립 평가로 이동</button>
+      <button class="btn alt" id="btnHint" onclick="showHint()">추가 힌트 보기</button>
+      <span class="small" style="margin:0">누를 때마다 지금 내 답변에서 빠진 지점에 맞춰 새 힌트가 나옵니다. 몇 번이든 볼 수 있고 감점되지 않습니다.</span>
     </div>
-    <div id="retryResult"></div>
+
+    <div style="border-top:2px solid var(--line);margin:22px 0 16px"></div>
+    <p class="label">내 답변 — 추가 질문에 답해 다시 쓰기</p>
+    <textarea id="a2" placeholder="피드백과 추가 질문을 반영해 다시 써 보세요. 제출하면 다음 회차 피드백과 새 추가 질문이 이어집니다."></textarea>
+    <p class="err" id="err2" style="display:none"></p>
+    <div class="actions">
+      <button class="btn" id="btn2" onclick="submitLoop()">답변 제출 · 피드백 &amp; 추가 질문 받기</button>
+      <button class="btn mustard" id="btn3" onclick="goFinal()">이해했어요 · 힌트 없는 새 문제로 평가하기</button>
+    </div>
+    <p class="small">반복 횟수에 제한이 없습니다. 충분히 이해했다고 판단되면 아래 [이해했어요 · 힌트 없는 새 문제로 평가하기] 버튼으로 언제든 넘어가세요.</p>
   </section>
 
   <!-- STEP 03 -->
@@ -212,17 +229,18 @@ footer a{color:var(--mustard)}
     <div class="step-head">
       <div>
         <span class="step-badge">STEP 03</span>
-        <h2>힌트 없는 독립 평가</h2>
+        <h2>힌트 없는 새 문제 평가</h2>
       </div>
       <div class="chipline"><span class="chip rust">힌트 없음</span><span class="chip">새 사례</span></div>
     </div>
     <div class="qcard">
       <p class="label">Question 02 · 새 사례</p>
       <p class="qtext">쇼핑몰의 고객 적립금 5,000원이 내일 실제로 소멸합니다. (1) 소비자의 반응을 손실회피 또는 보유 효과로 설명하고, (2) 허위 긴박감 없이 안내 문구 한 문장을 작성하세요.</p>
-      <p class="qnote">이 단계에서는 힌트를 주지 않습니다. 제출하면 점수와 교정 피드백이 나옵니다.</p>
+      <p class="qnote">이 단계에서는 힌트를 주지 않습니다. 앞서 이해한 내용만으로 제출하면 점수와 교정 피드백이 나옵니다.</p>
     </div>
     <p class="label">최종 답변</p>
     <textarea id="a3" placeholder="(1) 소비자 반응 …  (2) 안내 문구 …"></textarea>
+    <p class="err" id="err3" style="display:none"></p>
     <div class="actions"><button class="btn" id="btn4" onclick="gradeFinal()">최종 답변 제출 · 최종 피드백 보기</button></div>
   </section>
 
@@ -237,7 +255,7 @@ footer a{color:var(--mustard)}
     </div>
     <div class="scoreline">
       <div class="score" id="finalScore">0 <small>/ 100</small></div>
-      <div><div class="chip mustard">개념 · 사례 적용 · 윤리적 안내</div></div>
+      <div><div class="chip mustard">개념 40 · 사례 적용 40 · 윤리적 안내 20</div></div>
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="fb" id="fb2"></div>
@@ -258,21 +276,29 @@ footer a{color:var(--mustard)}
 
 <script>
 var $=function(id){return document.getElementById(id);};
-var state={first:'',hints:0,retry:false,final:'',score:null,logs:[]};
+var state={rounds:[],hints:0,hintUse:{},hintLog:[],final:'',score:null,logs:[],last:''};
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function strip(h){return String(h).replace(/<[^>]+>/g,'');}
 
 var KW={
   loss:/(손실\s*회피|손실|잃|아깝|상실|사라|날아)/,
   owner:/(보유\s*효과|보유효과|보유|소유|내\s*것|내것|이미\s*가진|가지고\s*있)/,
   cs:/(쿠폰|5,?000|오천|할인)/,
-  react:/(쓰고|사용|쓰려|구매|결제|지금|오늘|아깝|반응|불안|조급)/,
+  react:/(쓰고|사용|쓰려|구매|결제|지금|오늘|아깝|반응|불안|조급|쓸)/,
   ethics:/(정확|사실|실제|조건|고지|안내|약관|날짜|기한|명확)/,
-  urgent:/(내일|오늘|까지|소멸|만료|기한|날짜)/
+  urgent:/(내일|오늘|까지|소멸|만료|기한|날짜)/,
+  dist:/(반면|각각|구분|다르|한편|반대로|나눠|따로)/
 };
-function has(re,t){return re.test(t||'');}
-
+function flags(v){
+  var t=v||'';
+  var L=KW.loss.test(t),O=KW.owner.test(t);
+  return {L:L,O:O,C:KW.cs.test(t),U:KW.urgent.test(t),E:KW.ethics.test(t),dist:L&&O&&KW.dist.test(t)};
+}
 function log(type,s){state.logs.push({type:type,s:s});}
+function showErr(id,msg){var e=$(id); if(e){e.textContent=msg;e.style.display='block';}}
+function hideErr(id){var e=$(id); if(e){e.textContent='';e.style.display='none';}}
+function focusText(id){var e=$(id); if(e){try{e.focus({preventScroll:true});}catch(err){e.focus();}}}
 
 function setStage(n){
   var cells=document.querySelectorAll('.flow-cell');
@@ -280,151 +306,265 @@ function setStage(n){
     var s=parseInt(cells[i].getAttribute('data-step'),10);
     cells[i].className='flow-cell'+(s===n?' now':(s<n?' done':''));
   }
-  $('bar').style.width=Math.round(n/6*100)+'%';
-  $('flowCount').textContent='STEP '+n+' / 6';
+  $('bar').style.width=Math.round(n/4*100)+'%';
+  $('flowCount').textContent='STEP '+n+' / 4';
 }
 function show(id){var el=$(id); if(el)el.classList.add('on');}
 function hide(id){var el=$(id); if(el)el.classList.remove('on');}
 
-/* ── STEP 01 → 02 ── */
-function submitFirst(){
-  var v=$('a1').value.trim();
-  if(!v){alert('먼저 답변을 작성해 주세요.');return;}
-  state.first=v;
-  log('최초 답변 (11주차 첫 질문)',v);
-  $('echo1').textContent=v;
-  $('fb1').innerHTML=buildFeedback(v,'first');
-  $('a2').value='';
-  $('retryResult').innerHTML='';
-  setStage(3);            /* 질문(1) → 답변 입력(2) → 맞춤 피드백(3) */
-  show('s2');
-  $('s2').scrollIntoView({behavior:'smooth',block:'start'});
-  $('a2').focus({preventScroll:true});
-}
-
-function kwChips(v){
+/* ── 개념 체크 칩 ── */
+function kwChips(f){
   var rows=[
-    ['손실회피 표현',KW.loss.test(v)],
-    ['보유 효과 표현',KW.owner.test(v)],
-    ['쿠폰·5,000원 사례 연결',KW.cs.test(v)]
+    ['손실회피 표현',f.L],
+    ['보유 효과 표현',f.O],
+    ['쿠폰·5,000원 사례 연결',f.C]
   ];
   var out='';
   for(var i=0;i<rows.length;i++){
     out+='<span class="kw '+(rows[i][1]?'ok':'no')+'">'+(rows[i][1]?'✓ ':'△ ')+rows[i][0]+'</span>';
   }
+  if(f.dist)out+='<span class="kw ok">✓ 두 개념 구분</span>';
   return out;
 }
 
-function buildFeedback(v,kind){
-  var L=KW.loss.test(v), O=KW.owner.test(v), C=KW.cs.test(v);
-  var h='<h3>'+(kind==='first'?'맞춤형 피드백 — 내 답변을 읽었습니다':'재답변 점검')+'</h3>';
-  h+='<div style="margin:2px 0 12px">'+kwChips(v)+'</div>';
-  if(L&&O&&C){
+/* ── ① 맞춤형 피드백 ── */
+function buildFeedback(v,f,prev){
+  var h='<div style="margin:0 0 10px">'+kwChips(f)+'</div>';
+  if(prev){
+    var newly=[];
+    if(f.L&&!prev.L)newly.push('손실회피');
+    if(f.O&&!prev.O)newly.push('보유 효과');
+    if(f.C&&!prev.C)newly.push('쿠폰 사례');
+    if(newly.length){
+      h+='<p><b>앞 회차에 없던 것:</b> '+newly.join(', ')+' — 새로 들어갔습니다. 반영이 확인됩니다.</p>';
+    }else{
+      h+='<p>앞 회차와 크게 달라지지 않았습니다. 먼저 아래 <b>추가 질문</b>에 한 문장으로 답해 보고, 그 답을 답변 안에 그대로 넣어 보세요.</p>';
+    }
+  }
+  if(f.L&&f.O&&f.C){
     h+='<p>손실회피와 보유 효과를 <b>둘 다</b> 꺼내 썼고, 쿠폰이라는 사례에도 붙였습니다. 이제 두 개념을 <b>구분</b>하는 문장을 한 줄 넣어 보세요. “쿠폰을 이미 내 것으로 여기는 것이 <u>보유 효과</u>, 그것을 잃는 순간을 더 크게 느끼는 것이 <u>손실회피</u>입니다.”</p>';
-    h+='<p>한 걸음 더: 쿠폰이 <b>오늘</b> 소멸한다는 기한을 고객이 실제로 확인할 수 있게 안내하는 문장도 생각해 보세요.</p>';
-  }else if(L&&!O){
+  }else if(f.L&&!f.O){
     h+='<p>손실회피는 짚었습니다. 빠진 것은 <b>보유 효과</b>입니다. 고객이 쿠폰을 “이미 내 것”이라고 느끼는 상태를 설명에 넣어 보세요.</p>';
     h+='<p>예: “쿠폰을 받아 둔 동안 고객은 그것을 이미 자기 것으로 여긴다(보유 효과). 그래서 소멸은 손해로 느껴지고, 같은 금액의 이득보다 더 크게 다가온다(손실회피).”</p>';
-  }else if(!L&&O){
+  }else if(!f.L&&f.O){
     h+='<p>보유 효과는 짚었습니다. 빠진 것은 <b>손실회피</b>입니다. 같은 크기의 이득보다 손실을 더 크게 느낀다는 점을 문장에 넣어 보세요.</p>';
     h+='<p>예: “이미 내 것이라고 여긴 쿠폰이 사라지면, 5,000원을 새로 얻는 기쁨보다 잃는 아쉬움이 더 크게 느껴진다.”</p>';
   }else{
     h+='<p>아직 두 개념이 모두 드러나지 않았습니다. <b>보유 효과</b>(이미 가진 것의 가치를 높게 보는 경향)와 <b>손실회피</b>(잃는 것을 더 크게 느끼는 경향)를 한 문장씩 나눠 써 보세요.</p>';
   }
-  if(!C){
+  if(!f.C){
     h+='<p>5,000원 할인 쿠폰이라는 <b>이 사례</b>에 개념을 직접 붙여 주세요. 일반론만 있으면 사례 적용이 약해집니다.</p>';
   }
-  h+='<ul><li>힌트를 더 보려면 [추가 힌트 보기]를 누르세요. 힌트 사용은 감점하지 않습니다.</li><li>고친 답변은 아래 <b>재답변</b> 칸에 쓰고 [재답변 점검받기]로 확인하세요.</li></ul>';
+  if(f.L&&f.O&&!f.dist){
+    h+='<p>두 개념이 한 문장에 섞여 있습니다. “보유 효과는 ___할 때, 손실회피는 ___할 때”처럼 <b>작동 시점</b>을 나눠 쓰면 구분이 분명해집니다.</p>';
+  }
   return h;
 }
 
-/* ── 추가 힌트 ── */
-var HINTS=[
- '쿠폰을 “이미 내 것”이라고 느끼는 순간, 무엇을 잃는다고 느낄까요? 먼저 그 감정의 이름을 붙여 보세요.',
- '보유 효과는 <b>이미 소유한 것의 가치를 높게 평가</b>하는 경향, 손실회피는 <b>같은 크기의 이익보다 손실을 더 크게</b> 느끼는 경향입니다. 두 개념을 한 문장에서 구분해 보세요.',
- '예시: “5,000원 쿠폰을 받은 고객은 그것을 이미 자기 것으로 여긴다(보유 효과). 오늘 소멸한다는 안내를 보면 5,000원을 새로 버는 기쁨보다 잃는 아쉬움이 더 크게 다가온다(손실회피).”',
- '마지막으로 윤리적 안내를 붙여 보세요. 실제 소멸일과 조건을 정확히 적고, 허위 긴박감(예: 없는 마감)은 쓰지 않습니다.'
-];
-function showHint(){
-  if(state.hints>=HINTS.length){
-    $('hintArea').innerHTML='<div class="hintbox"><b>힌트 안내</b>준비된 힌트를 모두 보았습니다. 이제 재답변 칸에 자신의 문장으로 정리해 보세요.</div>';
-    return;
-  }
-  state.hints++;
-  $('hintCount').textContent='추가 힌트 '+state.hints+'회';
-  log('추가 힌트 '+state.hints,HINTS[state.hints-1].replace(/<[^>]+>/g,''));
+/* ── ② 추가 질문(Follow-up Question) ── */
+function followUp(v){
+  var f=flags(v);
+  if(!f.O)return '고객이 쿠폰을 ‘이미 내 것’처럼 느끼는 이유는 무엇일까요? 그 심리를 한 문장으로 적어 볼까요?';
+  if(!f.L)return '5,000원을 새로 받는 것과 가진 5,000원이 사라지는 것 중 왜 후자가 더 크게 느껴질까요?';
+  if(!f.dist)return '보유 효과와 손실회피가 각각 어느 순간에 작동하는지 두 문장으로 나눠 설명해 볼까요?';
+  return '이제 한 걸음 더: ‘오늘 소멸’이라는 사실을 고객에게 알릴 때, 허위 긴박감을 주지 않으면서 행동을 이끌려면 어떻게 안내해야 할까요?';
+}
+
+/* ── 회차 렌더링 ── */
+function renderRounds(){
   var out='';
-  for(var i=0;i<state.hints;i++){
-    out+='<div class="hintbox"><b>힌트 '+(i+1)+'</b>'+HINTS[i]+'</div>';
+  for(var i=0;i<state.rounds.length;i++){
+    var r=state.rounds[i],f=flags(r.answer),last=(i===state.rounds.length-1);
+    var prev=(r.n>1)?flags(state.rounds[i-1].answer):null;
+    out+='<div class="round'+(last?' latest':'')+'">';
+    out+='<div class="round-head"><span class="round-no">'+r.n+'회차 답변</span>'+(last?'<span class="chip mustard">현재 회차</span>':'<span class="chip">지난 회차</span>')+'</div>';
+    out+='<div class="round-ans">'+esc(r.answer)+'</div>';
+    out+='<p class="label" style="margin:0 0 6px">① 맞춤형 피드백</p>';
+    out+=buildFeedback(r.answer,f,prev);
+    out+='<div class="fq"><b>② 추가 질문 — 다음 답변에서 함께 답해 보세요</b>'+followUp(r.answer)+'</div>';
+    out+='</div>';
   }
-  if(state.hints>=HINTS.length){
-    out+='<p class="small">힌트를 모두 보았습니다. 힌트 사용 횟수는 감점하지 않습니다.</p>';
+  $('loopRounds').innerHTML=out;
+  $('roundCount').textContent=state.rounds.length+'회차 답변';
+}
+
+function addRound(v){
+  var r={n:state.rounds.length+1,answer:v};
+  state.rounds.push(r);
+  state.last=v;
+  var f=flags(v);
+  log(r.n+'회차 답변',v);
+  log(r.n+'회차 피드백','손실회피 '+(f.L?'○':'△')+' · 보유 효과 '+(f.O?'○':'△')+' · 사례 연결 '+(f.C?'○':'△')+(f.dist?' · 두 개념 구분 ○':''));
+  log(r.n+'회차 추가 질문',followUp(v));
+  renderRounds();
+}
+
+/* ── STEP 01 → 02 ── */
+function submitFirst(){
+  var v=$('a1').value.trim();
+  if(!v){showErr('err1','먼저 답변을 작성해 주세요.');return;}
+  hideErr('err1');
+  state.rounds=[];state.hints=0;state.hintUse={};state.hintLog=[];state.last='';
+  $('hintArea').innerHTML=emptyHint();
+  $('hintCount').textContent='추가 힌트 0회 · 무제한';
+  addRound(v);
+  $('a2').value='';
+  hideErr('err2');
+  setStage(2);
+  show('s2');
+  $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+  focusText('a2');
+}
+
+function submitLoop(){
+  var v=$('a2').value.trim();
+  if(!v){showErr('err2','답변을 작성해 주세요. 추가 질문에 답하는 한 문장이면 충분합니다.');return;}
+  hideErr('err2');
+  addRound(v);
+  $('a2').value='';
+  var last=$('loopRounds').lastElementChild;
+  if(last&&last.scrollIntoView)last.scrollIntoView({behavior:'smooth',block:'center'});
+  focusText('a2');
+}
+
+/* ── 추가 힌트 (무제한) ── */
+var HINT_LABEL={loss:'손실회피',owner:'보유 효과',both:'두 개념 구분',cs:'사례 연결',ethics:'윤리적 안내',deep:'심화'};
+var HINT_LIB={
+ loss:[
+  '손실회피를 한 문장으로 정의해 보고, 그 문장을 쿠폰 사례로 옮겨 보세요. 틀: “사람은 ___을 얻는 기쁨보다 ___을 잃는 아픔을 더 크게 느낀다.”',
+  '5,000원을 새로 얻는 순간과 이미 가진 5,000원을 놓치는 순간을 따로 상상해 보세요. 어느 쪽이 더 오래 마음에 남나요? 그 까닭을 손실회피로 적어 보세요.',
+  '“같은 5,000원인데도 잃는 쪽이 더 아프다” — 이 문장을 “쿠폰이 오늘 소멸한다는 안내를 보는 순간”에 붙여 한 줄로 완성해 보세요.',
+  '손실회피는 구매 결정의 어느 순간에 작동할까요? (안내를 본 직후 / 결제 직전 / 사용을 미루는 순간) 그 시점을 골라 문장에 넣어 보세요.',
+  '손실회피를 ‘기준점’ 개념으로 다시 써 보세요. 고객의 기준점은 “쿠폰을 가진 상태”이고, 소멸은 그 기준점 아래로 내려가는 일입니다. 이 말을 사례에 붙여 보세요.',
+  '비교 힌트: 같은 5,000원이라도 ‘받을 돈’으로 제시될 때와 ‘가진 돈’으로 제시될 때 반응이 다릅니다. 어느 쪽이 더 아까운지, 그 이유를 손실회피로 한 줄 써 보세요.'
+ ],
+ owner:[
+  '쿠폰을 받은 뒤 아직 쓰지 않았을 때, 고객 머릿속에서 그 쿠폰은 ‘남의 것’일까요, ‘내 것’일까요? 그 상태를 가리키는 말이 보유 효과입니다.',
+  '보유 효과를 “내 것으로 여긴 것의 가치가 실제보다 커 보이는 경향”으로 놓고, 쿠폰이 사라질 때 무엇이 아까운지 적어 보세요.',
+  '같은 5,000원이라도 ‘받을 돈’과 ‘이미 가진 돈’이 다르게 느껴지는 이유를 보유 효과로 한 문장 써 보세요.',
+  '고객이 쿠폰을 ‘내 지갑 속 돈’처럼 여기게 만드는 요소는 무엇일까요? (발급 직후의 문구, 잔액 표시, 마이페이지 쿠폰함) 그 요소를 답변에 넣어 보세요.',
+  '보유 효과는 ‘이미 가진 것’에만 작동합니다. 고객이 쿠폰을 언제부터 ‘내 것’으로 여기게 되는지, 그 시점을 답변에 적어 보세요.',
+  '비교 힌트: 쿠폰을 받지 않은 고객과 받은 고객이 같은 5,000원 할인을 볼 때 느끼는 차이를, 보유 효과로 설명해 보세요.'
+ ],
+ both:[
+  '두 개념을 시간 순서로 나눠 보세요. ① 쿠폰을 받은 뒤 = ___ 효과, ② 소멸을 알게 된 순간 = ___ 회피.',
+  '“보유 효과는 ___하는 순간에, 손실회피는 ___하는 순간에 작동한다” 틀에 각각 한 문장씩 채워 보세요.',
+  '헷갈리기 쉬운 지점은 ‘가진 것의 가치’와 ‘잃는 것의 아픔’입니다. 앞은 보유 효과, 뒤는 손실회피 — 각각을 다른 문장에 배치해 보세요.',
+  '두 개념을 한 문장에 넣되, 사이에 “반면”이나 “그리고 그것이”를 넣어 관계를 드러내 보세요.'
+ ],
+ cs:[
+  '답변에 ‘5,000원 할인 쿠폰’과 ‘오늘 소멸’을 그대로 넣어 개념과 사례를 붙여 보세요.',
+  '일반론만 있으면 사례 적용이 약해집니다. “이 쿠폰의 경우 ___”로 시작하는 문장을 하나 더 붙여 보세요.',
+  '사례 적용은 ‘누가·무엇을·언제’가 다 들어가야 분명해집니다. 고객·쿠폰 5,000원·오늘 소멸, 세 가지를 한 문장에 넣어 보세요.'
+ ],
+ ethics:[
+  '마지막에 윤리적 안내를 붙여 보세요. 실제 소멸일과 조건을 정확히 적고, 없는 마감을 만들어 긴박감을 주지 않습니다.',
+  '고객을 속이지 않으면서 행동을 이끄는 문장은 ‘사실 + 조건 + 선택’ 구조입니다. 예: 사실(적립금 소멸일) + 조건(사용 가능 범위) + 선택(지금 쓸지 말지).',
+  '허위 긴박감과 정직한 긴박감을 구분해 보세요. 실제로 소멸하는 기한을 알리는 것은 정직한 안내입니다. 그 차이를 한 줄로 적어 보세요.',
+  '안내 문구를 쓸 때 피해야 할 표현(예: “지금 아니면 끝”, 없는 한정 수량)을 하나 정하고, 대신 쓸 정확한 표현을 적어 보세요.'
+ ],
+ deep:[
+  '심화: ‘오늘 소멸’을 알릴 때 고객이 압박이 아니라 정보로 받아들이게 하려면 어떤 단어를 피해야 할까요?',
+  '심화: 같은 안내를 문자·앱 푸시·매장 안내로 보낼 때 톤이 어떻게 달라져야 할까요? 하나를 골라 한 문장 써 보세요.',
+  '심화: 쿠폰 대신 ‘무료 배송 쿠폰’이나 ‘등급 유지 조건’이었다면 설명이 어떻게 달라질까요?',
+  '심화: 이 전략이 장기 고객 신뢰에 어떤 영향을 줄지 한 문장으로 전망해 보세요.'
+ ]
+};
+var DEEPEN=[
+  '자가점검: 방금 쓴 답변을 소리 내어 읽고, 두 개념이 각각 어느 문장에 있는지 표시해 보세요.',
+  '자가점검: 답변에서 ‘~때문에’로 이어지는 인과 문장이 몇 개인지 세어 보세요. 하나뿐이면 하나 더 만들어 보세요.',
+  '다른 각도: 같은 상황을 20대 고객과 60대 고객에게 설명한다면 무엇이 달라질까요?',
+  '다른 각도: 쿠폰 금액이 500원이었다면 같은 설명이 통할까요? 금액이 커질수록 설명이 달라지는 지점을 적어 보세요.',
+  '문장 틀: “고객은 ___을 이미 ___로 여기고(보유 효과), 그것이 ___될 때 ___을 더 크게 느낀다(손실회피).” 빈칸을 채워 보세요.',
+  '문장 틀: “___원을 새로 버는 것보다 ___원을 잃는 쪽이 더 크게 느껴지므로, 고객은 ___한다.” 빈칸을 채워 보세요.',
+  '자가점검: 지금 답변에서 가장 약한 부분을 스스로 하나 고르고, 그 부분만 다시 써 보세요.',
+  '다른 각도: 이 안내를 고객이 읽고 ‘속았다’고 느낄 수 있는 지점이 있는지 스스로 점검해 보세요.'
+];
+function emptyHint(){return '<p class="small" style="margin-top:0">아직 힌트를 보지 않았습니다. 필요할 때 [추가 힌트 보기]를 누르세요. 횟수 제한은 없습니다.</p>';}
+
+function nextHint(v){
+  var f=flags(v);
+  var order=[];
+  if(!f.L)order.push('loss');
+  if(!f.O)order.push('owner');
+  if(!f.C)order.push('cs');
+  if(f.L&&f.O)order.push(f.dist?'deep':'both');
+  if(!f.E)order.push('ethics');
+  order=order.concat(['deep','both','ethics','cs','loss','owner']);
+  /* 빠진 지점을 먼저 채우되, 같은 종류만 연달아 나오지 않도록 가장 적게 쓴 종류를 고른다 */
+  var seen={},best=null,bestUsed=0,found=false;
+  for(var i=0;i<order.length;i++){
+    var c=order[i];
+    if(seen[c])continue; seen[c]=1;
+    var used=state.hintUse[c]||0;
+    if(used<HINT_LIB[c].length&&(!found||used<bestUsed)){best=c;bestUsed=used;found=true;}
   }
+  if(found){
+    state.hintUse[best]=bestUsed+1;
+    return {label:HINT_LABEL[best],html:HINT_LIB[best][bestUsed]};
+  }
+  var n=state.hintUse.__deep||0;
+  state.hintUse.__deep=n+1;
+  return {label:'추가 각도 '+(n+1),html:DEEPEN[n%DEEPEN.length]+' <span class="kw no">각도 '+(n+1)+'</span>'};
+}
+
+function renderHints(){
+  if(!state.hintLog.length){$('hintArea').innerHTML=emptyHint();return;}
+  var out='';
+  for(var i=0;i<state.hintLog.length;i++){
+    var h=state.hintLog[i];
+    out+='<div class="hintbox"><b>힌트 '+(i+1)+' · <em>'+h.label+'</em></b>'+h.html+'</div>';
+  }
+  out+='<p class="small">힌트는 계속 볼 수 있고, 사용 횟수는 감점하지 않습니다.</p>';
   $('hintArea').innerHTML=out;
 }
 
-/* ── 재답변 점검 ── */
-function checkRetry(){
-  var v=$('a2').value.trim();
-  if(!v){alert('재답변을 작성해 주세요.');return;}
-  var before=state.first;
-  state.retry=true;
-  log('재답변',v);
-  var newly=[];
-  if(!KW.loss.test(before)&&KW.loss.test(v))newly.push('손실회피');
-  if(!KW.owner.test(before)&&KW.owner.test(v))newly.push('보유 효과');
-  if(!KW.cs.test(before)&&KW.cs.test(v))newly.push('쿠폰 사례');
-  var h='<div class="fb" style="margin-top:16px"><h3>재답변 점검 결과</h3>';
-  h+='<div style="margin:2px 0 12px">'+kwChips(v)+'</div>';
-  if(newly.length){
-    h+='<p>첫 답변에 없던 <b>'+newly.join(', ')+'</b>를 새로 넣었습니다. 피드백을 반영한 것이 확인됩니다.</p>';
-  }else if(KW.loss.test(v)&&KW.owner.test(v)&&KW.cs.test(v)){
-    h+='<p>세 요소가 모두 들어 있습니다. 표현을 더 다듬을 여지가 있는지 스스로 읽어 보세요.</p>';
-  }else{
-    h+='<p>첫 답변과 표현이 크게 달라지지 않았습니다. 피드백에서 짚은 개념을 문장에 직접 넣어 보세요.</p>';
-  }
-  if(!KW.urgent.test(v)){
-    h+='<p>“오늘 소멸”이라는 <b>기한</b>을 문장에 넣으면 사례 적용이 분명해집니다.</p>';
-  }else{
-    h+='<p>기한(“오늘 소멸”)을 함께 적었습니다. 다음 단계에서는 실제 조건을 정확히 안내하는 문장까지 써 봅니다.</p>';
-  }
-  h+='<p class="small" style="margin-bottom:0">이제 [힌트 없는 독립 평가로 이동]을 눌러 새 사례로 넘어가세요. 그 단계에서는 힌트가 제공되지 않습니다.</p></div>';
-  $('retryResult').innerHTML=h;
-  $('btn3').focus({preventScroll:true});
-  setStage(4);
+function showHint(){
+  var v=state.last||(state.rounds.length?state.rounds[state.rounds.length-1].answer:'');
+  var h=nextHint(v);
+  state.hints++;
+  state.hintLog.push(h);
+  log('추가 힌트 '+state.hints+' · '+h.label,strip(h.html));
+  renderHints();
+  $('hintCount').textContent='추가 힌트 '+state.hints+'회 · 무제한';
+  var box=$('hintArea').lastElementChild;
+  if(box&&box.scrollIntoView)box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ── STEP 02 → 03 ── */
+function goFinal(){
+  if(state.rounds.length<2)log('반복 생략','첫 답변만 제출하고 힌트 없는 새 문제 평가로 이동');
+  $('a3').value='';
+  hideErr('err3');
+  setStage(3);
+  show('s3');
+  $('s3').scrollIntoView({behavior:'smooth',block:'start'});
+  focusText('a3');
 }
 
 /* ── STEP 03 → 04 ── */
-function goFinal(){
-  if(!state.retry){log('재답변 생략','재답변 없이 독립 평가로 이동');}
-  $('a3').value='';
-  setStage(5);
-  show('s3');
-  $('s3').scrollIntoView({behavior:'smooth',block:'start'});
-  $('a3').focus({preventScroll:true});
-}
-
 function gradeFinal(){
   var v=$('a3').value.trim();
-  if(!v){alert('최종 답변을 작성해 주세요.');return;}
+  if(!v){showErr('err3','최종 답변을 작성해 주세요.');return;}
+  hideErr('err3');
   state.final=v;
   log('최종 독립 답변 (새 사례 · 적립금)',v);
-  var concept=0, applied=0, ethical=0;
-  if(KW.loss.test(v))concept+=20;
-  if(KW.owner.test(v))concept+=20;
+  var concepts=0,applied=0,ethical=0;
+  if(KW.loss.test(v))concepts+=20;
+  if(KW.owner.test(v))concepts+=20;
   if(/(적립금|5,?000|오천|쿠폰)/.test(v))applied+=20;
   if(KW.react.test(v))applied+=20;
   if(KW.ethics.test(v))ethical+=10;
   if(KW.urgent.test(v))ethical+=10;
-  var score=concept+applied+ethical;
+  var score=concepts+applied+ethical;
   state.score=score;
   $('finalScore').innerHTML=score+' <small>/ 100</small>';
   $('tiles').innerHTML=
-    '<div class="tile blue"><p class="label">개념</p><b>'+concept+'</b> / 40</div>'+
+    '<div class="tile blue"><p class="label">개념</p><b>'+concepts+'</b> / 40</div>'+
     '<div class="tile mustard"><p class="label">사례 적용</p><b>'+applied+'</b> / 40</div>'+
     '<div class="tile salmon"><p class="label">윤리적 안내</p><b>'+ethical+'</b> / 20</div>';
   var miss=[];
-  if(concept<40)miss.push('손실회피(잃는 것을 더 크게 느끼는 경향)와 보유 효과(내 것의 가치를 높게 느끼는 경향)를 구별해 설명해 보세요.');
+  if(concepts<40)miss.push('손실회피(잃는 것을 더 크게 느끼는 경향)와 보유 효과(내 것의 가치를 높게 느끼는 경향)를 구별해 설명해 보세요.');
   if(applied<40)miss.push('5,000원 적립금이 실제로 소멸하는 상황과 소비자 반응을 직접 연결해 설명해 보세요.');
   if(ethical<20)miss.push('실제 소멸일과 조건을 정확히 알리고, 허위 긴박감은 피하세요.');
   var fh='<h3>교정 피드백</h3>';
@@ -433,31 +573,39 @@ function gradeFinal(){
   }else{
     fh+='<p>핵심 개념과 사례 적용, 윤리적 안내 요소를 모두 언급했습니다. 설명의 정확성과 문장 표현을 스스로 다시 검토해 보세요.</p>';
   }
-  fh+='<p class="small" style="margin:10px 0 0">힌트 없이 쓴 답변만으로 채점했습니다. 힌트 사용 ' + state.hints + '회는 감점하지 않았습니다.</p>';
+  fh+='<p class="small" style="margin:10px 0 0">힌트 없이 쓴 답변만으로 채점했습니다. STEP 02의 반복 '+(state.rounds.length)+'회차와 힌트 '+state.hints+'회는 감점하지 않았습니다.</p>';
   $('fb2').innerHTML=fh;
-  log('시연용 평가',score+'/100 · 개념 '+concept+'/40 · 사례 적용 '+applied+'/40 · 윤리적 안내 '+ethical+'/20');
-  var out='<p class="label" style="margin-top:0">학습 기록 (이 화면에만 보관)</p>';
+  log('시연용 평가',score+'/100 · 개념 '+concepts+'/40 · 사례 적용 '+applied+'/40 · 윤리적 안내 '+ethical+'/20');
+
+  /* 학습 기록 (반복 회차 포함) */
+  var lastF=state.rounds.length?flags(state.rounds[state.rounds.length-1].answer):flags('');
+  var out='<div class="sumbox"><p class="label" style="margin-top:0;color:var(--rust)">반복 학습 요약</p>';
+  out+='<p style="margin:0">STEP 02에서 <b>총 '+state.rounds.length+'회차</b> 답변 · <b>추가 힌트 '+state.hints+'회</b>(무제한, 감점 없음)<br>마지막 회차 상태 — 손실회피 '+(lastF.L?'○':'△')+' · 보유 효과 '+(lastF.O?'○':'△')+' · 사례 연결 '+(lastF.C?'○':'△')+' · 두 개념 구분 '+(lastF.dist?'○':'△')+'</p></div>';
+  out+='<p class="label">학습 기록 (이 화면에만 보관)</p>';
   for(var i=0;i<state.logs.length;i++){
     out+='<div class="entry"><b>'+esc(state.logs[i].type)+'</b>'+esc(state.logs[i].s)+'</div>';
   }
   $('logBox').innerHTML=out;
-  setStage(6);
+  setStage(4);
   show('s4');
   $('s4').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function restart(){
-  state={first:'',hints:0,retry:false,final:'',score:null,logs:[]};
+  state={rounds:[],hints:0,hintUse:{},hintLog:[],final:'',score:null,logs:[],last:''};
   $('a1').value='';$('a2').value='';$('a3').value='';
-  $('echo1').textContent='';$('fb1').innerHTML='';$('retryResult').innerHTML='';
-  $('hintArea').innerHTML='<p class="small" style="margin-top:0">아직 힌트를 보지 않았습니다. 필요할 때 한 번에 하나씩 열어 보세요.</p>';
-  $('hintCount').textContent='추가 힌트 0회';
-  $('fb2').innerHTML='';$('tiles').innerHTML='';$('logBox').innerHTML='';$('finalScore').innerHTML='0 <small>/ 100</small>';
+  $('loopRounds').innerHTML='';$('fb2').innerHTML='';$('tiles').innerHTML='';$('logBox').innerHTML='';
+  $('finalScore').innerHTML='0 <small>/ 100</small>';
+  $('hintArea').innerHTML=emptyHint();
+  $('hintCount').textContent='추가 힌트 0회 · 무제한';
+  $('roundCount').textContent='1회차 답변';
+  hideErr('err1');hideErr('err2');hideErr('err3');
   hide('s2');hide('s3');hide('s4');show('s1');
   setStage(1);
   $('s1').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
+$('hintArea').innerHTML=emptyHint();
 setStage(1);
 </script>
 </body></html>

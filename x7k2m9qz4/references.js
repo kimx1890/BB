@@ -21,7 +21,7 @@ window.__REFERENCES = [
   },
   {
     title: "나도 모르는 나의 구매심리 · AI 튜터 체험",
-    url: "references/consumer_psychology_tutor_demo.html?v=2",
+    url: "references/consumer_psychology_tutor_demo.html?v=3",
     note: "11주차 체험판 · 손실회피 · 보유 효과 · 윤리적 메시지 설계",
     added: "2026-12-16"
   }
