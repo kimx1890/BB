@@ -1,16 +1,458 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>나도 모르는 나의 구매심리 · AI 튜터 체험</title><style>
-:root{font-family:Arial,"Malgun Gothic",sans-serif;color:#15191d;background:#f8f8f3}*{box-sizing:border-box}body{margin:0}.wrap{max-width:850px;margin:auto;padding:25px 18px 80px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #15191d;padding-bottom:18px}.logo{font-weight:900;letter-spacing:-1px;font-size:22px}.tag{font-size:12px;background:#c8df45;padding:8px 12px;border-radius:30px}h1{font-size:clamp(30px,6vw,53px);line-height:1.15;letter-spacing:-2px;margin:42px 0 14px}.sub{color:#5d6268;line-height:1.7}.panel{background:white;border:1px solid #ddd;border-radius:19px;padding:24px;margin-top:24px;box-shadow:0 8px 28px #10101008}.kicker{font-size:12px;font-weight:800;color:#365a78;letter-spacing:1px}.question{font-size:22px;line-height:1.5;font-weight:750;margin:15px 0 20px}.note{background:#e8f3f8;border-radius:13px;padding:15px;line-height:1.65;margin:12px 0}.hint{background:#f0f5d9;border-radius:13px;padding:15px;line-height:1.7;margin:14px 0}textarea{width:100%;min-height:135px;border:1px solid #bfc3c7;border-radius:12px;padding:15px;font:16px/1.7 inherit;resize:vertical}button{background:#161b20;color:white;border:0;border-radius:11px;padding:13px 18px;font-weight:700;cursor:pointer;margin:7px 7px 0 0}button.secondary{background:#e6e9ea;color:#111}button:disabled{opacity:.4;cursor:default}.small{font-size:13px;color:#6c7277;line-height:1.7}.hidden{display:none}.progress{height:8px;background:#e8e8e8;border-radius:8px;overflow:hidden;margin-top:20px}.bar{height:100%;width:15%;background:#b9d038;transition:width .2s}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.score{font-size:46px;font-weight:900;letter-spacing:-2px}.history{border-top:1px solid #e4e4e4;margin-top:18px;padding-top:15px}.entry{padding:10px 0;border-bottom:1px solid #eee;white-space:pre-wrap;line-height:1.6}label{font-weight:700}footer{margin-top:28px;color:#6c7277;font-size:12px;line-height:1.7}</style></head><body><div class="wrap"><header><div class="logo">NAMOGU / LEARNING LAB</div><div class="tag">11주차 체험판</div></header><h1>나도 모르는<br>나의 구매심리.</h1><p class="sub">손실회피 · 보유 효과 · 윤리적 메시지 설계<br>이해할 때까지 학습하고, 마지막에는 도움 없이 답한 뒤 교정 피드백을 받습니다.</p><div class="progress"><div id="bar" class="bar"></div></div><section class="panel" id="app"><div class="row"><span id="phase" class="kicker">STEP 01 · 최초 답변</span><span id="count" class="small">학습 중</span></div><div id="question" class="question"></div><div id="helper" class="note hidden"></div><div id="hints"></div><textarea id="answer" placeholder="자신의 생각을 자유롭게 작성하세요."></textarea><div id="actions"></div><p class="small" id="status">힌트 사용 횟수는 감점하지 않습니다.</p><div id="history" class="history hidden"></div></section><footer>독립 실행형 시범판입니다. AI 모델·계정·서버가 연결되지 않아 실제 개인화, 자동 채점의 정확성, 영구 저장은 제공되지 않습니다. 점수는 단순 키워드 규칙으로 계산한 시연용 결과이며 정식 성적에 사용하면 안 됩니다. 답변은 이 브라우저 화면에서만 처리됩니다.</footer></div><script>
-const $=id=>document.getElementById(id);let phase='initial',round=0,hint=0,logs=[],first='',last='',score=0;const supports=[
-'쿠폰을 이미 내 것처럼 느끼는 이유를 생각해 보세요. 무엇을 잃는다고 느낄까요?',
-'보유 효과는 이미 소유한 것의 가치를 높게 평가하는 경향이고, 손실회피는 같은 크기의 이익보다 손실을 더 크게 느끼는 경향입니다. 두 개념을 연결해 보세요.',
-'예를 들어 5,000원 쿠폰을 받은 사람과 받지 않은 사람은 소멸 안내를 다르게 받아들일 수 있습니다. 다만 실제 반응은 검증이 필요합니다.',
-'이제 소비자에게 과장 없이 알려주는 방법도 생각해 보세요. 실제 소멸일과 조건을 명확히 적어야 합니다.'
-];const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function log(type,s){logs.push({type,s});$('history').classList.remove('hidden');$('history').innerHTML='<b>학습 기록 (현재 화면에만 보관)</b>'+logs.map(x=>'<div class="entry"><b>'+esc(x.type)+'</b><br>'+esc(x.s)+'</div>').join('')}
-function draw(){let q='',btn='';$('helper').classList.add('hidden');$('hints').innerHTML='';$('answer').classList.remove('hidden');$('answer').value='';$('status').textContent='힌트 사용 횟수는 감점하지 않습니다.';if(phase==='initial'){q='이미 받은 5,000원 쿠폰이 오늘 소멸한다면 소비자는 왜 아깝다고 느낄까요?';$('phase').textContent='STEP 01 · 최초 답변';btn='<button onclick="initial()">첫 답변 제출</button>';$('bar').style.width='15%'}else if(phase==='learn'){q='손실회피와 보유 효과의 차이를 설명하고, 쿠폰 사례에 적용해 보세요.';$('phase').textContent='STEP 02 · 이해할 때까지 학습';$('count').textContent='학습 지원 '+hint+'회';btn='<button onclick="learn()">답변 점검하기</button><button class="secondary" onclick="help()">다른 힌트·설명 보기</button><button class="secondary" onclick="finalStart()">이제 혼자 풀어보기</button>';$('bar').style.width='50%';$('helper').classList.remove('hidden');$('helper').textContent='이 단계에서는 원하는 만큼 질문하고 힌트를 확인할 수 있습니다. 이해가 됐다고 판단되면 마지막 문제로 이동하세요.'}else if(phase==='final'){q='새 사례: 쇼핑몰의 고객 적립금 5,000원이 내일 실제로 소멸합니다. (1) 소비자의 반응을 손실회피 또는 보유 효과로 설명하고, (2) 허위 긴박감 없이 안내 문구 한 문장을 작성하세요.';$('phase').textContent='STEP 03 · 독립 답변';$('count').textContent='힌트 없음';btn='<button onclick="grade()">최종 답변 제출 · 교정 피드백 보기</button>';$('bar').style.width='78%';$('status').textContent='이 답변을 먼저 채점한 뒤 교정 피드백을 제공합니다. 제출 후 수정할 수 없습니다.'}else{q='학습 완료 · 최종 교정 피드백';$('phase').textContent='STEP 04 · 학습 종료';$('count').textContent='완료';$('bar').style.width='100%';$('answer').classList.add('hidden');btn='<button class="secondary" onclick="restart()">처음부터 다시 체험</button>'} $('question').textContent=q;$('actions').innerHTML=btn}
-function initial(){let v=$('answer').value.trim();if(!v)return alert('먼저 답변을 작성해 주세요.');first=v;log('최초 답변',v);phase='learn';draw()}
-function help(){let v=supports[hint%supports.length];hint++;log('학습 지원 '+hint,v);$('hints').innerHTML='<div class="hint"><b>AI 튜터 역할의 학습 지원 '+hint+'</b><br>'+esc(v)+'</div>';$('count').textContent='학습 지원 '+hint+'회'}
-function learn(){let v=$('answer').value.trim();if(!v)return alert('답변을 작성해 주세요.');log('수정 답변',v);$('answer').value='';$('hints').innerHTML='<div class="hint">좋아요. 이제 보유 효과(소유 가치)와 손실회피(손실 민감성)를 구별했는지 다시 확인해 보세요. 부족하다면 힌트를 더 요청해도 됩니다.</div>'}
-function finalStart(){phase='final';draw()}
-function grade(){let v=$('answer').value.trim();if(!v)return alert('최종 답변을 작성해 주세요.');last=v;log('최종 독립 답변',v);let concept=/(손실|잃|아깝|상실)/.test(v)?20:0;concept+=/(보유|소유|내 것|내것)/.test(v)?20:0;let applied=/(적립금|쿠폰|5,?000|오천)/.test(v)?20:0;applied+=/(소멸|만료|기한|내일|반응)/.test(v)?20:0;let ethical=/(실제|정확|사실|조건|안내|소멸|만료)/.test(v)?10:0;ethical+=/(내일|날짜|기한|까지|소멸)/.test(v)?10:0;score=concept+applied+ethical;phase='done';draw();let missing=[];if(concept<40)missing.push('손실회피(잃는 것을 더 크게 느끼는 경향)와 보유 효과(내 것의 가치를 높게 느끼는 경향)를 명확히 구별해 보세요.');if(applied<40)missing.push('5,000원 적립금의 실제 소멸 상황과 소비자 반응을 연결해 설명해 보세요.');if(ethical<20)missing.push('실제 소멸일과 조건을 정확하게 알리고 허위 긴박감은 피하세요.');$('helper').classList.remove('hidden');$('helper').innerHTML='<div class="kicker">시연용 규칙 기반 평가 · 정식 성적 아님</div><div class="score">'+score+' / 100</div><p>개념 '+concept+'/40 · 사례 적용 '+applied+'/40 · 윤리적 안내 '+ethical+'/20</p><b>교정 피드백</b><p>'+esc(missing.length?missing.join(' '):'핵심 개념과 사례 적용, 윤리적 안내 요소를 모두 언급했습니다. 설명의 정확성과 문장 표현을 스스로 다시 검토해 보세요.') )+'</p><b>모범 답변 예시</b><p>이미 자신의 것이라고 여기는 적립금이 사라지는 상황은 보유 효과와 손실회피에 의해 더 아깝게 느껴질 수 있습니다. 안내 문구: “보유하신 적립금 5,000원은 실제 이용약관에 따라 내일 소멸될 예정입니다. 사용 조건을 확인해 주세요.”</p><p class="small">점수는 단어 포함 여부만 검사하는 시연입니다. 의미 이해, 논리성, 실제 윤리성을 신뢰성 있게 평가하지 못합니다. 실제 운영에는 AI 평가 기준 검증과 교수자 검토가 필요합니다.</p>';log('시연용 평가',score+'/100 · '+missing.join(' '))}
-function restart(){phase='initial';round=0;hint=0;logs=[];first='';last='';score=0;$('history').classList.add('hidden');$('count').textContent='학습 중';draw()}draw();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<title>나도 모르는 나의 구매심리 · AI 튜터 체험 | NaMoGu Learning Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap"/>
+<style>
+:root{
+ --ink:#161412;--muted:#5b534a;--paper:#f3ecdd;--paper2:#fbf7ec;--line:#cfc4ae;
+ --rust:#d8431f;--mustard:#f2c230;--teal:#5f9fb0;--olive:#8f9a2e;--salmon:#e79c8e;--blue:#b9d3d6;
+ --kr:'Black Han Sans','Do Hyeon','Malgun Gothic',sans-serif;
+ --en:'Anton','Black Han Sans',Impact,sans-serif;
+ --hand:'Permanent Marker','Black Han Sans',cursive;
+ --mono:'Space Mono','Courier New',monospace;
+ --body:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.7;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .06 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:multiply}
+::selection{background:var(--mustard);color:var(--ink)}
+button,a,textarea{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+strong{font-weight:900}
+/* ── header ── */
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--paper);padding:16px 5%;border-bottom:3px solid var(--ink)}
+header .brand{display:flex;align-items:center;gap:11px;font-family:var(--en);font-weight:400;letter-spacing:.01em;text-transform:uppercase;font-size:27px;line-height:1;text-decoration:none;color:inherit}
+header .brandmark{display:grid;place-items:center;width:44px;height:44px;background:var(--ink);color:var(--mustard);border-radius:50%;transform:rotate(-12deg);box-shadow:3px 3px 0 var(--rust);font-size:24px;line-height:1}
+header .brand-sub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;font-weight:700;margin-top:5px}
+.headtag{font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.03em;background:var(--mustard);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:7px 13px}
+/* ── hero ── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 5% 74px}
+.hero{padding:36px 0 26px;position:relative}
+.kicker{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.hero h1{font-family:var(--kr);font-weight:400;font-size:clamp(40px,6.6vw,86px);line-height:1.03;letter-spacing:-.035em;margin:14px 0 14px}
+.hero h1 em{font-style:normal;color:var(--rust)}
+.hero .hand{font-family:var(--hand);font-size:clamp(18px,2.1vw,27px);color:var(--rust);transform:rotate(-2deg);transform-origin:left;margin:0 0 18px}
+.lede{border-left:6px solid var(--mustard);padding:2px 0 2px 14px;font-size:14.5px;margin:0 0 22px;max-width:760px}
+.lede b{font-family:var(--kr);font-weight:400;font-size:19px;letter-spacing:-.02em}
+.hero-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;font-weight:700;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:9px 0}
+/* ── 6단계 흐름 바 ── */
+.flow{margin:22px 0 8px}
+.flow-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;margin-bottom:8px}
+.flow-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.flow-cell{border:2px solid var(--ink);background:var(--paper2);padding:9px 8px 10px;font-size:11.5px;line-height:1.35;font-weight:700;position:relative;min-height:74px;display:flex;flex-direction:column;gap:5px;color:var(--muted)}
+.flow-cell b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink);opacity:.55}
+.flow-cell.now{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.flow-cell.now b{opacity:1}
+.flow-cell.done{background:var(--olive);color:var(--paper2)}
+.flow-cell.done b{color:var(--paper2);opacity:.9}
+.flow-cell.done::after{content:"✓";position:absolute;right:7px;top:6px;font-family:var(--hand);font-size:13px;color:var(--paper2)}
+.progress{height:14px;border:2px solid var(--ink);background:var(--paper2);margin-top:10px;overflow:hidden}
+.progress div{height:100%;width:16.6%;background:repeating-linear-gradient(135deg,var(--rust) 0 8px,var(--mustard) 8px 16px);transition:width .25s ease}
+/* ── panels ── */
+section.step{margin:24px 0 0;background:var(--paper2);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px 22px 24px;display:none}
+section.step.on{display:block}
+.step-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.step-badge{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.05em;background:var(--ink);color:var(--paper);padding:5px 10px;display:inline-block}
+.step-head h2{font-family:var(--kr);font-weight:400;font-size:clamp(21px,2.7vw,30px);letter-spacing:-.02em;margin:9px 0 0;line-height:1.24}
+.chipline{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:var(--mono);font-size:10.5px;font-weight:700;border:1.5px solid var(--ink);padding:3px 8px;background:var(--paper2)}
+.chip.teal{background:var(--blue)}.chip.mustard{background:var(--mustard)}.chip.rust{background:var(--rust);color:var(--paper2)}
+.label{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+/* question card */
+.qcard{border:2px solid var(--ink);background:var(--paper);padding:18px 18px 16px;box-shadow:5px 5px 0 var(--rust);margin:0 0 20px;position:relative}
+.qcard .label{color:var(--rust)}
+.qtext{font-family:var(--body);font-weight:900;font-size:clamp(18px,2.3vw,25px);line-height:1.62;letter-spacing:-.02em;margin:0;word-break:keep-all;background:linear-gradient(transparent 68%,var(--mustard) 68%);display:inline}
+.qnote{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--muted);margin:13px 0 0;letter-spacing:.02em}
+textarea{width:100%;min-height:132px;border:2px solid var(--ink);background:var(--paper2);padding:13px 14px;resize:vertical;color:var(--ink);line-height:1.75;font-size:15px}
+textarea[readonly]{background:#efe9da}
+.btn{font-family:var(--mono);font-weight:700;font-size:13px;border:2px solid var(--ink);background:var(--ink);color:var(--paper2);padding:11px 17px;box-shadow:4px 4px 0 var(--rust);transition:box-shadow .15s,transform .15s}
+.btn.alt{background:var(--paper2);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn.mustard{background:var(--mustard);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:4px 4px 0 var(--ink);transform:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.small{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 0}
+/* echo / feedback */
+.echo{border-left:6px solid var(--teal);background:#e8dfcb;padding:12px 14px;font-size:14px;white-space:pre-wrap;margin:0 0 16px;overflow-wrap:anywhere}
+.fb{border:2px solid var(--ink);border-left:10px solid var(--olive);background:#e3e6bd;padding:16px 16px 14px;margin:0 0 18px}
+.fb h3{font-family:var(--kr);font-weight:400;font-size:19px;margin:0 0 10px;letter-spacing:-.02em}
+.fb p{margin:0 0 9px;font-size:14.5px}
+.fb ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.fb li{margin:4px 0}
+.kw{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border:1.5px solid var(--ink);padding:2px 8px;margin:0 5px 6px 0;background:var(--paper2)}
+.kw.ok{background:var(--olive);color:var(--paper2)}
+.kw.no{background:var(--paper2);color:var(--muted);border-style:dashed}
+.hintbox{border:2px solid var(--ink);border-left:10px solid var(--rust);background:var(--paper);padding:14px 16px;margin:0 0 12px;font-size:14.5px}
+.hintbox b{font-family:var(--mono);font-size:11px;letter-spacing:.05em;display:block;margin-bottom:6px;color:var(--rust)}
+/* final feedback */
+.scoreline{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
+.score{font-family:var(--en);font-weight:400;font-size:66px;line-height:.9;letter-spacing:0}
+.score small{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tile{border:2px solid var(--ink);padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.tile.blue{background:var(--blue)}.tile.mustard{background:var(--mustard)}.tile.salmon{background:var(--salmon)}
+.tile .label{color:var(--ink);margin-bottom:2px}
+.tile b{font-family:var(--en);font-weight:400;font-size:26px}
+.model{border:2px solid var(--ink);background:#f6dd8a;padding:15px 16px;margin:0 0 18px;font-size:14.5px}
+.model .label{color:var(--ink)}
+.log{border-top:2px solid var(--ink);margin-top:6px;padding-top:12px}
+.log .entry{border-bottom:1px solid var(--line);padding:10px 0;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.log .entry b{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;display:block;margin-bottom:3px;color:var(--rust)}
+footer{border-top:3px solid var(--ink);background:var(--ink);color:var(--paper);padding:26px 5% 30px;font-family:var(--mono);font-size:11.5px;line-height:1.85}
+footer b{font-family:var(--en);font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.02em;display:block;margin-bottom:6px;color:var(--mustard)}
+footer p{max-width:920px;margin:0;color:#cfc4ae}
+footer a{color:var(--mustard)}
+@media(max-width:820px){
+ .flow-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tiles{grid-template-columns:1fr}
+ header .brand{font-size:22px}
+}
+@media(max-width:520px){
+ .flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow-cell{min-height:0;font-size:11px;padding:8px 7px}
+ .wrap{padding:0 4% 56px}
+ section.step{padding:17px 15px 19px;box-shadow:5px 5px 0 var(--ink)}
+ .qcard{padding:14px;box-shadow:4px 4px 0 var(--rust)}
+ .score{font-size:52px}
+ .btn{width:100%;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+ .btn:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../references.html"><span class="brandmark">✳</span><span>NAMOGU<br><span class="brand-sub">LEARNING LAB / CONSUMER PSYCHOLOGY</span></span></a>
+  <div class="headtag">11주차 AI 튜터 체험판</div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">WEEK 11 · 손실회피 / 보유 효과 / 윤리적 메시지 설계</p>
+    <h1>나도 모르는<br>나의 구매<em>심리</em>.</h1>
+    <p class="hand">AI Tutor Demo — 6 Steps</p>
+    <p class="lede"><b>질문 → 답변 → 맞춤 피드백 → 재답변 → 독립 평가 → 최종 피드백</b><br>이해할 때까지 학습하고, 마지막에는 힌트 없이 답한 뒤 교정 피드백을 받는 6단계 흐름입니다.</p>
+    <div class="hero-meta"><span>NAMoGu Learning Lab</span><span>AI TUTOR DEMO · 시연용</span></div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-top"><span>6단계 학습 흐름</span><span id="flowCount">STEP 1 / 6</span></div>
+    <div class="flow-grid" id="flowGrid">
+      <div class="flow-cell now" data-step="1"><b>STEP 1</b>학습 질문</div>
+      <div class="flow-cell" data-step="2"><b>STEP 2</b>학생 답변 입력</div>
+      <div class="flow-cell" data-step="3"><b>STEP 3</b>맞춤형 피드백과 추가 힌트</div>
+      <div class="flow-cell" data-step="4"><b>STEP 4</b>재답변</div>
+      <div class="flow-cell" data-step="5"><b>STEP 5</b>힌트 없는 독립 평가</div>
+      <div class="flow-cell" data-step="6"><b>STEP 6</b>최종 피드백</div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+
+  <!-- STEP 01 -->
+  <section class="step on" id="s1">
+    <div class="step-head">
+      <div>
+        <span class="step-badge">STEP 01</span>
+        <h2>학습 질문 &amp; 학생 답변 입력</h2>
+      </div>
+      <div class="chipline"><span class="chip teal">11주차 첫 질문</span><span class="chip">힌트 없이 먼저 답하기</span></div>
+    </div>
+    <div class="qcard">
+      <p class="label">Question 01</p>
+      <p class="qtext" id="q1">“고객이 보유한 5,000원 할인 쿠폰이 오늘 소멸됩니다. 고객은 왜 쿠폰을 사용하고 싶어질까요? 손실회피와 보유 효과를 활용해 설명해 보세요.”</p>
+      <p class="qnote">손실회피 · 보유 효과 두 개념을 모두 써서 설명해 보세요. 지금은 힌트 없이 자신의 말로 답합니다.</p>
+    </div>
+    <p class="label">학생 답변</p>
+    <textarea id="a1" placeholder="예: 쿠폰을 이미 내 것이라고 생각하기 때문에 사라지면 손해처럼 느껴질 것 같습니다. 손실회피 때문에…"></textarea>
+    <div class="actions">
+      <button class="btn" id="btn1" onclick="submitFirst()">첫 답변 제출</button>
+      <span class="small" style="margin:0">제출하면 학생이 쓴 표현을 반영한 맞춤형 피드백이 나옵니다.</span>
+    </div>
+  </section>
+
+  <!-- STEP 02 -->
+  <section class="step" id="s2">
+    <div class="step-head">
+      <div>
+        <span class="step-badge">STEP 02</span>
+        <h2>맞춤형 피드백과 추가 힌트 &amp; 재답변</h2>
+      </div>
+      <div class="chipline"><span class="chip mustard" id="hintCount">추가 힌트 0회</span><span class="chip">힌트 사용은 감점 없음</span></div>
+    </div>
+    <p class="label">내가 쓴 첫 답변</p>
+    <div class="echo" id="echo1"></div>
+    <div class="fb" id="fb1"></div>
+    <p class="label">추가 힌트</p>
+    <div id="hintArea"><p class="small" style="margin-top:0">아직 힌트를 보지 않았습니다. 필요할 때 한 번에 하나씩 열어 보세요.</p></div>
+    <div class="actions"><button class="btn alt" id="btnHint" onclick="showHint()">추가 힌트 보기</button></div>
+    <div style="border-top:2px solid var(--line);margin:20px 0 16px"></div>
+    <p class="label">재답변 — 피드백을 반영해 다시 쓰기</p>
+    <textarea id="a2" placeholder="피드백에서 짚은 부분을 반영해 다시 써 보세요."></textarea>
+    <div class="actions">
+      <button class="btn" id="btn2" onclick="checkRetry()">재답변 점검받기</button>
+      <button class="btn mustard" id="btn3" onclick="goFinal()">힌트 없는 독립 평가로 이동</button>
+    </div>
+    <div id="retryResult"></div>
+  </section>
+
+  <!-- STEP 03 -->
+  <section class="step" id="s3">
+    <div class="step-head">
+      <div>
+        <span class="step-badge">STEP 03</span>
+        <h2>힌트 없는 독립 평가</h2>
+      </div>
+      <div class="chipline"><span class="chip rust">힌트 없음</span><span class="chip">새 사례</span></div>
+    </div>
+    <div class="qcard">
+      <p class="label">Question 02 · 새 사례</p>
+      <p class="qtext">쇼핑몰의 고객 적립금 5,000원이 내일 실제로 소멸합니다. (1) 소비자의 반응을 손실회피 또는 보유 효과로 설명하고, (2) 허위 긴박감 없이 안내 문구 한 문장을 작성하세요.</p>
+      <p class="qnote">이 단계에서는 힌트를 주지 않습니다. 제출하면 점수와 교정 피드백이 나옵니다.</p>
+    </div>
+    <p class="label">최종 답변</p>
+    <textarea id="a3" placeholder="(1) 소비자 반응 …  (2) 안내 문구 …"></textarea>
+    <div class="actions"><button class="btn" id="btn4" onclick="gradeFinal()">최종 답변 제출 · 최종 피드백 보기</button></div>
+  </section>
+
+  <!-- STEP 04 -->
+  <section class="step" id="s4">
+    <div class="step-head">
+      <div>
+        <span class="step-badge">STEP 04</span>
+        <h2>최종 피드백</h2>
+      </div>
+      <div class="chipline"><span class="chip">시연용 규칙 기반 평가 · 정식 성적 아님</span></div>
+    </div>
+    <div class="scoreline">
+      <div class="score" id="finalScore">0 <small>/ 100</small></div>
+      <div><div class="chip mustard">개념 · 사례 적용 · 윤리적 안내</div></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="fb" id="fb2"></div>
+    <div class="model">
+      <p class="label">모범 답변 예시</p>
+      <p style="margin:0">이미 자신의 것이라고 여기는 적립금이 사라지는 상황은 보유 효과와 손실회피에 의해 더 아깝게 느껴질 수 있습니다. 안내 문구: “보유하신 적립금 5,000원은 실제 이용약관에 따라 내일 소멸될 예정입니다. 사용 조건을 확인해 주세요.”</p>
+    </div>
+    <div class="log" id="logBox"></div>
+    <p class="small">점수는 단어 포함 여부만 검사하는 시연입니다. 의미 이해, 논리성, 실제 윤리성을 신뢰성 있게 평가하지 못합니다. 실제 운영에는 AI 평가 기준 검증과 교수자 검토가 필요합니다.</p>
+    <div class="actions"><button class="btn alt" onclick="restart()">처음부터 다시 체험</button></div>
+  </section>
+</main>
+
+<footer>
+  <b>NaMoGu Learning Lab</b>
+  <p>독립 실행형 시범판입니다. AI 모델·계정·서버가 연결되지 않아 실제 개인화와 영구 저장은 제공되지 않습니다. 답변은 이 브라우저 화면에서만 처리되며, 점수는 단순 키워드 규칙으로 계산한 시연용 결과이므로 정식 성적에 사용하면 안 됩니다.</p>
+</footer>
+
+<script>
+var $=function(id){return document.getElementById(id);};
+var state={first:'',hints:0,retry:false,final:'',score:null,logs:[]};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+var KW={
+  loss:/(손실\s*회피|손실|잃|아깝|상실|사라|날아)/,
+  owner:/(보유\s*효과|보유효과|보유|소유|내\s*것|내것|이미\s*가진|가지고\s*있)/,
+  cs:/(쿠폰|5,?000|오천|할인)/,
+  react:/(쓰고|사용|쓰려|구매|결제|지금|오늘|아깝|반응|불안|조급)/,
+  ethics:/(정확|사실|실제|조건|고지|안내|약관|날짜|기한|명확)/,
+  urgent:/(내일|오늘|까지|소멸|만료|기한|날짜)/
+};
+function has(re,t){return re.test(t||'');}
+
+function log(type,s){state.logs.push({type:type,s:s});}
+
+function setStage(n){
+  var cells=document.querySelectorAll('.flow-cell');
+  for(var i=0;i<cells.length;i++){
+    var s=parseInt(cells[i].getAttribute('data-step'),10);
+    cells[i].className='flow-cell'+(s===n?' now':(s<n?' done':''));
+  }
+  $('bar').style.width=Math.round(n/6*100)+'%';
+  $('flowCount').textContent='STEP '+n+' / 6';
+}
+function show(id){var el=$(id); if(el)el.classList.add('on');}
+function hide(id){var el=$(id); if(el)el.classList.remove('on');}
+
+/* ── STEP 01 → 02 ── */
+function submitFirst(){
+  var v=$('a1').value.trim();
+  if(!v){alert('먼저 답변을 작성해 주세요.');return;}
+  state.first=v;
+  log('최초 답변 (11주차 첫 질문)',v);
+  $('echo1').textContent=v;
+  $('fb1').innerHTML=buildFeedback(v,'first');
+  $('a2').value='';
+  $('retryResult').innerHTML='';
+  setStage(3);            /* 질문(1) → 답변 입력(2) → 맞춤 피드백(3) */
+  show('s2');
+  $('s2').scrollIntoView({behavior:'smooth',block:'start'});
+  $('a2').focus({preventScroll:true});
+}
+
+function kwChips(v){
+  var rows=[
+    ['손실회피 표현',KW.loss.test(v)],
+    ['보유 효과 표현',KW.owner.test(v)],
+    ['쿠폰·5,000원 사례 연결',KW.cs.test(v)]
+  ];
+  var out='';
+  for(var i=0;i<rows.length;i++){
+    out+='<span class="kw '+(rows[i][1]?'ok':'no')+'">'+(rows[i][1]?'✓ ':'△ ')+rows[i][0]+'</span>';
+  }
+  return out;
+}
+
+function buildFeedback(v,kind){
+  var L=KW.loss.test(v), O=KW.owner.test(v), C=KW.cs.test(v);
+  var h='<h3>'+(kind==='first'?'맞춤형 피드백 — 내 답변을 읽었습니다':'재답변 점검')+'</h3>';
+  h+='<div style="margin:2px 0 12px">'+kwChips(v)+'</div>';
+  if(L&&O&&C){
+    h+='<p>손실회피와 보유 효과를 <b>둘 다</b> 꺼내 썼고, 쿠폰이라는 사례에도 붙였습니다. 이제 두 개념을 <b>구분</b>하는 문장을 한 줄 넣어 보세요. “쿠폰을 이미 내 것으로 여기는 것이 <u>보유 효과</u>, 그것을 잃는 순간을 더 크게 느끼는 것이 <u>손실회피</u>입니다.”</p>';
+    h+='<p>한 걸음 더: 쿠폰이 <b>오늘</b> 소멸한다는 기한을 고객이 실제로 확인할 수 있게 안내하는 문장도 생각해 보세요.</p>';
+  }else if(L&&!O){
+    h+='<p>손실회피는 짚었습니다. 빠진 것은 <b>보유 효과</b>입니다. 고객이 쿠폰을 “이미 내 것”이라고 느끼는 상태를 설명에 넣어 보세요.</p>';
+    h+='<p>예: “쿠폰을 받아 둔 동안 고객은 그것을 이미 자기 것으로 여긴다(보유 효과). 그래서 소멸은 손해로 느껴지고, 같은 금액의 이득보다 더 크게 다가온다(손실회피).”</p>';
+  }else if(!L&&O){
+    h+='<p>보유 효과는 짚었습니다. 빠진 것은 <b>손실회피</b>입니다. 같은 크기의 이득보다 손실을 더 크게 느낀다는 점을 문장에 넣어 보세요.</p>';
+    h+='<p>예: “이미 내 것이라고 여긴 쿠폰이 사라지면, 5,000원을 새로 얻는 기쁨보다 잃는 아쉬움이 더 크게 느껴진다.”</p>';
+  }else{
+    h+='<p>아직 두 개념이 모두 드러나지 않았습니다. <b>보유 효과</b>(이미 가진 것의 가치를 높게 보는 경향)와 <b>손실회피</b>(잃는 것을 더 크게 느끼는 경향)를 한 문장씩 나눠 써 보세요.</p>';
+  }
+  if(!C){
+    h+='<p>5,000원 할인 쿠폰이라는 <b>이 사례</b>에 개념을 직접 붙여 주세요. 일반론만 있으면 사례 적용이 약해집니다.</p>';
+  }
+  h+='<ul><li>힌트를 더 보려면 [추가 힌트 보기]를 누르세요. 힌트 사용은 감점하지 않습니다.</li><li>고친 답변은 아래 <b>재답변</b> 칸에 쓰고 [재답변 점검받기]로 확인하세요.</li></ul>';
+  return h;
+}
+
+/* ── 추가 힌트 ── */
+var HINTS=[
+ '쿠폰을 “이미 내 것”이라고 느끼는 순간, 무엇을 잃는다고 느낄까요? 먼저 그 감정의 이름을 붙여 보세요.',
+ '보유 효과는 <b>이미 소유한 것의 가치를 높게 평가</b>하는 경향, 손실회피는 <b>같은 크기의 이익보다 손실을 더 크게</b> 느끼는 경향입니다. 두 개념을 한 문장에서 구분해 보세요.',
+ '예시: “5,000원 쿠폰을 받은 고객은 그것을 이미 자기 것으로 여긴다(보유 효과). 오늘 소멸한다는 안내를 보면 5,000원을 새로 버는 기쁨보다 잃는 아쉬움이 더 크게 다가온다(손실회피).”',
+ '마지막으로 윤리적 안내를 붙여 보세요. 실제 소멸일과 조건을 정확히 적고, 허위 긴박감(예: 없는 마감)은 쓰지 않습니다.'
+];
+function showHint(){
+  if(state.hints>=HINTS.length){
+    $('hintArea').innerHTML='<div class="hintbox"><b>힌트 안내</b>준비된 힌트를 모두 보았습니다. 이제 재답변 칸에 자신의 문장으로 정리해 보세요.</div>';
+    return;
+  }
+  state.hints++;
+  $('hintCount').textContent='추가 힌트 '+state.hints+'회';
+  log('추가 힌트 '+state.hints,HINTS[state.hints-1].replace(/<[^>]+>/g,''));
+  var out='';
+  for(var i=0;i<state.hints;i++){
+    out+='<div class="hintbox"><b>힌트 '+(i+1)+'</b>'+HINTS[i]+'</div>';
+  }
+  if(state.hints>=HINTS.length){
+    out+='<p class="small">힌트를 모두 보았습니다. 힌트 사용 횟수는 감점하지 않습니다.</p>';
+  }
+  $('hintArea').innerHTML=out;
+}
+
+/* ── 재답변 점검 ── */
+function checkRetry(){
+  var v=$('a2').value.trim();
+  if(!v){alert('재답변을 작성해 주세요.');return;}
+  var before=state.first;
+  state.retry=true;
+  log('재답변',v);
+  var newly=[];
+  if(!KW.loss.test(before)&&KW.loss.test(v))newly.push('손실회피');
+  if(!KW.owner.test(before)&&KW.owner.test(v))newly.push('보유 효과');
+  if(!KW.cs.test(before)&&KW.cs.test(v))newly.push('쿠폰 사례');
+  var h='<div class="fb" style="margin-top:16px"><h3>재답변 점검 결과</h3>';
+  h+='<div style="margin:2px 0 12px">'+kwChips(v)+'</div>';
+  if(newly.length){
+    h+='<p>첫 답변에 없던 <b>'+newly.join(', ')+'</b>를 새로 넣었습니다. 피드백을 반영한 것이 확인됩니다.</p>';
+  }else if(KW.loss.test(v)&&KW.owner.test(v)&&KW.cs.test(v)){
+    h+='<p>세 요소가 모두 들어 있습니다. 표현을 더 다듬을 여지가 있는지 스스로 읽어 보세요.</p>';
+  }else{
+    h+='<p>첫 답변과 표현이 크게 달라지지 않았습니다. 피드백에서 짚은 개념을 문장에 직접 넣어 보세요.</p>';
+  }
+  if(!KW.urgent.test(v)){
+    h+='<p>“오늘 소멸”이라는 <b>기한</b>을 문장에 넣으면 사례 적용이 분명해집니다.</p>';
+  }else{
+    h+='<p>기한(“오늘 소멸”)을 함께 적었습니다. 다음 단계에서는 실제 조건을 정확히 안내하는 문장까지 써 봅니다.</p>';
+  }
+  h+='<p class="small" style="margin-bottom:0">이제 [힌트 없는 독립 평가로 이동]을 눌러 새 사례로 넘어가세요. 그 단계에서는 힌트가 제공되지 않습니다.</p></div>';
+  $('retryResult').innerHTML=h;
+  $('btn3').focus({preventScroll:true});
+  setStage(4);
+}
+
+/* ── STEP 03 → 04 ── */
+function goFinal(){
+  if(!state.retry){log('재답변 생략','재답변 없이 독립 평가로 이동');}
+  $('a3').value='';
+  setStage(5);
+  show('s3');
+  $('s3').scrollIntoView({behavior:'smooth',block:'start'});
+  $('a3').focus({preventScroll:true});
+}
+
+function gradeFinal(){
+  var v=$('a3').value.trim();
+  if(!v){alert('최종 답변을 작성해 주세요.');return;}
+  state.final=v;
+  log('최종 독립 답변 (새 사례 · 적립금)',v);
+  var concept=0, applied=0, ethical=0;
+  if(KW.loss.test(v))concept+=20;
+  if(KW.owner.test(v))concept+=20;
+  if(/(적립금|5,?000|오천|쿠폰)/.test(v))applied+=20;
+  if(KW.react.test(v))applied+=20;
+  if(KW.ethics.test(v))ethical+=10;
+  if(KW.urgent.test(v))ethical+=10;
+  var score=concept+applied+ethical;
+  state.score=score;
+  $('finalScore').innerHTML=score+' <small>/ 100</small>';
+  $('tiles').innerHTML=
+    '<div class="tile blue"><p class="label">개념</p><b>'+concept+'</b> / 40</div>'+
+    '<div class="tile mustard"><p class="label">사례 적용</p><b>'+applied+'</b> / 40</div>'+
+    '<div class="tile salmon"><p class="label">윤리적 안내</p><b>'+ethical+'</b> / 20</div>';
+  var miss=[];
+  if(concept<40)miss.push('손실회피(잃는 것을 더 크게 느끼는 경향)와 보유 효과(내 것의 가치를 높게 느끼는 경향)를 구별해 설명해 보세요.');
+  if(applied<40)miss.push('5,000원 적립금이 실제로 소멸하는 상황과 소비자 반응을 직접 연결해 설명해 보세요.');
+  if(ethical<20)miss.push('실제 소멸일과 조건을 정확히 알리고, 허위 긴박감은 피하세요.');
+  var fh='<h3>교정 피드백</h3>';
+  if(miss.length){
+    fh+='<ul><li>'+miss.join('</li><li>')+'</li></ul>';
+  }else{
+    fh+='<p>핵심 개념과 사례 적용, 윤리적 안내 요소를 모두 언급했습니다. 설명의 정확성과 문장 표현을 스스로 다시 검토해 보세요.</p>';
+  }
+  fh+='<p class="small" style="margin:10px 0 0">힌트 없이 쓴 답변만으로 채점했습니다. 힌트 사용 ' + state.hints + '회는 감점하지 않았습니다.</p>';
+  $('fb2').innerHTML=fh;
+  log('시연용 평가',score+'/100 · 개념 '+concept+'/40 · 사례 적용 '+applied+'/40 · 윤리적 안내 '+ethical+'/20');
+  var out='<p class="label" style="margin-top:0">학습 기록 (이 화면에만 보관)</p>';
+  for(var i=0;i<state.logs.length;i++){
+    out+='<div class="entry"><b>'+esc(state.logs[i].type)+'</b>'+esc(state.logs[i].s)+'</div>';
+  }
+  $('logBox').innerHTML=out;
+  setStage(6);
+  show('s4');
+  $('s4').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restart(){
+  state={first:'',hints:0,retry:false,final:'',score:null,logs:[]};
+  $('a1').value='';$('a2').value='';$('a3').value='';
+  $('echo1').textContent='';$('fb1').innerHTML='';$('retryResult').innerHTML='';
+  $('hintArea').innerHTML='<p class="small" style="margin-top:0">아직 힌트를 보지 않았습니다. 필요할 때 한 번에 하나씩 열어 보세요.</p>';
+  $('hintCount').textContent='추가 힌트 0회';
+  $('fb2').innerHTML='';$('tiles').innerHTML='';$('logBox').innerHTML='';$('finalScore').innerHTML='0 <small>/ 100</small>';
+  hide('s2');hide('s3');hide('s4');show('s1');
+  setStage(1);
+  $('s1').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+setStage(1);
+</script>
+</body></html>
