@@ -3,7 +3,7 @@
 window.__REFERENCES = [
   {
     title: "나도 모르는 나의 구매심리 — 구술시험 실습실",
-    url: "https://namogu-oral-lab.woodsycream22.chatgpt.site",
+    url: "https://oral-lab-ai.kimx1890.workers.dev/",
     note: "구술시험·꼬리질문·음성 답변·교수 채점 시연",
     added: "2026-12-18"
   },
