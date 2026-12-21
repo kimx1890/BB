@@ -6,5 +6,6 @@
    summary는 ARCHIVE 목록 오른쪽에 링크 없이 보이는 그 회의의 골자 한 줄입니다. */
 window.__MEETINGS = [
   { date: "2026-11-30", page: "reports/2026-11-30.html", label: "2026. 11. 30. MON / 리더십캠프 결과보고", summary: "학생대표단 리더십캠프 결과보고" },
-  { date: "2026-12-14", page: "reports/2026-12-14.html", label: "2026. 12. 14. MON / 교무회의", summary: "보고와 부탁 말씀 · 「AI 불씨」 사례비 · 임원 장학혜택 폐지" }
+  { date: "2026-12-14", page: "reports/2026-12-14.html", label: "2026. 12. 14. MON / 교무회의", summary: "보고와 부탁 말씀 · 「AI 불씨」 사례비 · 임원 장학혜택 폐지" },
+  { date: "2026-12-21", page: "reports/2026-12-21.html", label: "2026. 12. 21. MON / 교무회의", summary: "메타버스(ZEP) 1일권 보상 요청 · 임원 장학혜택 폐지 및 커뮤니티 지원 전환" }
 ];
